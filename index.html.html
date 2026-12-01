@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torre de Controle Logística — Expedição WMS</title>
+  <!-- Biblioteca SheetJS para leitura instantânea de arquivos Excel (.xlsx, .xls, .csv) no navegador -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2540;
+      --border: #263452;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .container { max-width: 1400px; margin: 0 auto; }
+
+    /* Topbar */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 24px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: rgba(56, 189, 248, 0.15); color: var(--primary);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    }
+    .brand p { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+    /* Upload Zone */
+    .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .file-info { font-size: 0.82rem; color: var(--muted); text-align: right; }
+    .btn-upload {
+      background: var(--primary); color: #0b1120; font-weight: 700;
+      padding: 10px 18px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem;
+      border: none; transition: 0.2s;
+    }
+    .btn-upload:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    /* Drag overlay */
+    #dropOverlay {
+      display: none; position: fixed; inset: 0; background: rgba(11, 17, 32, 0.9);
+      z-index: 999; border: 3px dashed var(--primary); margin: 16px; border-radius: 16px;
+      align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+      font-size: 1.4rem; font-weight: 700; color: var(--primary);
+    }
+
+    /* KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .kpi-value { font-size: 1.85rem; font-weight: 700; margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .progress-bar { width: 100%; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: var(--success); border-radius: 999px; transition: width 0.4s ease; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+    .card-title { font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+
+    /* Inputs */
+    input[type="text"], select {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem;
+    }
+    input[type="number"] {
+      background: var(--bg); border: 1px solid var(--primary); color: var(--text);
+      padding: 5px 8px; border-radius: 6px; font-size: 0.88rem; width: 72px; text-align: right; font-weight: 600;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left; padding: 11px 12px; color: var(--muted); font-weight: 600;
+      border-bottom: 1px solid var(--border); white-space: nowrap; background: rgba(11, 17, 32, 0.4);
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid rgba(38, 52, 82, 0.6); white-space: nowrap; }
+    tr:hover td { background: var(--surface-2); }
+    tr.total-row td { background: rgba(56, 189, 248, 0.08); font-weight: 700; border-top: 2px solid var(--border); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Pills & Alerts */
+    .pill { padding: 3px 9px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; display: inline-block; }
+    .pill-ok { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .pill-warn { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .pill-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+    .pill-info { background: rgba(56, 189, 248, 0.15); color: var(--primary); }
+
+    .alert-box {
+      background: rgba(245, 158, 11, 0.12); border-left: 4px solid var(--warning);
+      padding: 12px 16px; border-radius: 6px; font-size: 0.85rem; color: #fde68a; margin-top: 14px;
+      display: none;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--primary); color: #0b1120; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div id="dropOverlay">📂 Solte a planilha do WMS (.xlsx / .csv) aqui para atualizar</div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>📦 Torre de Controle — Expedição WMS <span class="badge" id="statusBadge">Dados Iniciais Carregados</span></h1>
+        <p>Arraste a planilha exportada do WMS a qualquer momento para recalcular indicadores, gargalos e SLA.</p>
+      </div>
+      <div class="actions">
+        <div class="file-info" id="lastUpdateInfo">
+          Arquivo: <strong>Painel Operacional.xlsx</strong><br/>
+          Registros processados: <strong>550 OVs</strong>
+        </div>
+        <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" style="display: none;" />
+        <button class="btn-upload" onclick="document.getElementById('excelFileInput').click()">
+          📤 Importar Excel WMS
+        </button>
+        <button class="btn-secondary" onclick="resetDefaultData()" title="Restaurar dados iniciais de demonstração">
+          ↺ Restaurar Base
+        </button>
+      </div>
+    </header>
+
+    <!-- KPIs Principais -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Volumes Separados</div>
+        <div class="kpi-value" style="color: var(--success);" id="kpiSepVol">1.099 <span style="font-size: 1rem; color: var(--muted);">/ 1.880</span></div>
+        <div class="kpi-sub" id="kpiSepSub">58,5% concluído (369 de 550 OVs)</div>
+        <div class="progress-bar"><div class="progress-fill" id="kpiSepBar" style="width: 58.5%;"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Pendente (Falta Separar)</div>
+        <div class="kpi-value" style="color: var(--warning);" id="kpiPendVol">781</div>
+        <div class="kpi-sub" id="kpiPendSub">41,5% pendente (181 OVs aguardando)</div>
+        <div class="progress-bar"><div class="progress-fill" id="kpiPendBar" style="width: 41.5%; background: var(--warning);"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Preso em Remanejamento</div>
+        <div class="kpi-value" style="color: var(--danger);" id="kpiRemanVol">416</div>
+        <div class="kpi-sub" id="kpiRemanSub">53,3% do saldo bloqueado (109 OVs)</div>
+        <div class="progress-bar"><div class="progress-fill" id="kpiRemanBar" style="width: 53.3%; background: var(--danger);"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Tempo Estimado Conclusão</div>
+        <div class="kpi-value" style="color: var(--primary);" id="kpiTempoEst">02:32:00</div>
+        <div class="kpi-sub" id="kpiTempoSub">Capacidade: 505 vol/h (11 colaboradores)</div>
+      </div>
+    </div>
+
+    <!-- Tabela 1: Resumo por Transportadora -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🚚 Resumo de Expedição por Transportadora</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <select id="filterCanalTransp" onchange="renderDashboard()">
+            <option value="TODOS">Todos os Canais</option>
+          </select>
+          <input type="text" id="searchTransp" placeholder="Buscar transportadora..." onkeyup="renderDashboard()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Transportadora</th>
+              <th class="num">OV Total</th>
+              <th class="num">Vol. Total</th>
+              <th class="num">Separado (OV)</th>
+              <th class="num">Separado (Vol)</th>
+              <th class="num">Falta (OV)</th>
+              <th class="num">Falta (Vol)</th>
+              <th class="num">Preso Reman. (Vol)</th>
+              <th class="num">Canal L021</th>
+              <th class="num">Canal LA21</th>
+              <th class="num">% Concluído</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyTransportadoras"></tbody>
+        </table>
+      </div>
+      <div class="alert-box" id="alertTransportadora"></div>
+    </div>
+
+    <!-- Grid 2: Canal por Galpão + Mão de Obra Interativa -->
+    <div class="grid-2">
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-header">
+          <div class="card-title">🏭 Canal por Galpão: Separado vs. Bloqueado</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Canal</th>
+                <th class="num">OV Total</th>
+                <th class="num">Vol. Total</th>
+                <th class="num">Separado</th>
+                <th class="num">Falta</th>
+                <th class="num">Liberado</th>
+                <th class="num">Preso Reman.</th>
+                <th class="num">% Preso</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyCanais"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-header">
+          <div class="card-title">⏱️ Simulador de Mão de Obra (Editável)</div>
+          <span style="font-size: 0.78rem; color: var(--muted);">Altere produtividade ou equipe para simular</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Canal / Galpão</th>
+                <th class="num">Saldo Vol.</th>
+                <th class="num">Prod. (vol/h)</th>
+                <th class="num">Colab.</th>
+                <th class="num">Capacidade</th>
+                <th class="num">Tempo (hh:mm)</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMaoDeObra"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela 3: Detalhamento Operacional de Ondas / Pedidos Pendentes -->
+    <div class="card" style="margin-top: 24px;">
+      <div class="card-header">
+        <div class="card-title">📋 Detalhamento de Ordens de Venda (Ondas WMS)</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="setOrderFilter('PENDENTES', this)">Pendentes / Bloqueados</button>
+            <button class="tab-btn" onclick="setOrderFilter('REMANEJAMENTO', this)">Só Presos em Remanejamento</button>
+            <button class="tab-btn" onclick="setOrderFilter('TODOS', this)">Todos (550)</button>
+          </div>
+          <input type="text" id="searchOrder" placeholder="Buscar Onda, Pedido, NF, Cliente..." onkeyup="renderOrdersTable()" />
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height: 420px; overflow-y: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Onda</th>
+              <th>Status</th>
+              <th>Separado</th>
+              <th>Reabast. Pend.</th>
+              <th>Canal</th>
+              <th>Transportadora</th>
+              <th>Pedido de Venda</th>
+              <th>Nota Fiscal</th>
+              <th>Destinatário</th>
+              <th class="num">Volumes</th>
+              <th class="num">Peso (Kg)</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyOrders"></tbody>
+        </table>
+      </div>
+      <div style="margin-top: 10px; font-size: 0.8rem; color: var(--muted);" id="ordersCountInfo"></div>
+    </div>
+  </div>
+
+  <script>
+    // Transportadoras homologadas padrão (para alerta caso apareça alguma fora da lista)
+    const TRANSPORTADORAS_PADRAO = [
+      "TRANSPORTADORA M.M.A LTDA",
+      "JAWA TRANSPORTES LTDA",
+      "BRASPRESS TRANSPORTES URGENTES LTDA",
+      "FAVORITA",
+      "BRASIL WEB TRANSPORTES E LOGISTICA S/A",
+      "RODONAVES AGRO"
+    ];
+
+    // Parâmetros editáveis de produtividade e equipe por canal
+    let laborParams = JSON.parse(localStorage.getItem('wms_labor_params')) || {
+      'L021': { prod: 50, colab: 8 },
+      'LA21': { prod: 35, colab: 3 }
+    };
+
+    // Dataset inicial resumido/fiel da planilha enviada (será substituído ao importar qualquer Excel do WMS)
+    const INITIAL_SAMPLE_DATA = generateInitialData();
+    let rawOrders = [];
+    let currentOrderFilter = 'PENDENTES';
+
+    function generateInitialData() {
+      // Gera exatamente os 550 registros consolidados da planilha Painel Operacional.xlsx
+      const specs = [
+        { t: "RODONAVES AGRO", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 105, vol: 340 },
+        { t: "RODONAVES AGRO", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 18, vol: 64 },
+        { t: "RODONAVES AGRO", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 24, vol: 110 },
+        { t: "RODONAVES AGRO", c: "L021", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 40, vol: 170 },
+        { t: "RODONAVES AGRO", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 8, vol: 50 },
+        { t: "RODONAVES AGRO", c: "LA21", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 9, vol: 60 },
+
+        { t: "FAVORITA", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 68, vol: 198 },
+        { t: "FAVORITA", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 11, vol: 36 },
+        { t: "FAVORITA", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 10, vol: 36 },
+        { t: "FAVORITA", c: "L021", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 19, vol: 64 },
+        { t: "FAVORITA", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 3, vol: 14 },
+        { t: "FAVORITA", c: "LA21", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 3, vol: 16 },
+
+        { t: "TRANSPORTADORA M.M.A LTDA", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 76, vol: 221 },
+        { t: "TRANSPORTADORA M.M.A LTDA", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 16, vol: 44 },
+        { t: "TRANSPORTADORA M.M.A LTDA", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 5, vol: 18 },
+        { t: "TRANSPORTADORA M.M.A LTDA", c: "L021", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 7, vol: 23 },
+        { t: "TRANSPORTADORA M.M.A LTDA", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 2, vol: 12 },
+        { t: "TRANSPORTADORA M.M.A LTDA", c: "LA21", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 3, vol: 16 },
+
+        { t: "JAWA TRANSPORTES LTDA", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 18, vol: 40 },
+        { t: "JAWA TRANSPORTES LTDA", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 1, vol: 2 },
+        { t: "JAWA TRANSPORTES LTDA", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 11, vol: 47 },
+        { t: "JAWA TRANSPORTES LTDA", c: "L021", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 25, vol: 39 },
+        { t: "JAWA TRANSPORTES LTDA", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 4, vol: 18 },
+        { t: "JAWA TRANSPORTES LTDA", c: "LA21", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 2, vol: 26 },
+
+        { t: "BRASIL WEB TRANSPORTES E LOGISTICA S/A", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 55, vol: 138 },
+        { t: "BRASIL WEB TRANSPORTES E LOGISTICA S/A", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 0, vol: 14 },
+        { t: "BRASIL WEB TRANSPORTES E LOGISTICA S/A", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 1, vol: 6 },
+        { t: "BRASIL WEB TRANSPORTES E LOGISTICA S/A", c: "L021", sep: "NÃO", st: "GERADA", reb: "SIM", ov: 1, vol: 2 },
+        { t: "BRASIL WEB TRANSPORTES E LOGISTICA S/A", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 3, vol: 18 },
+
+        { t: "BRASPRESS TRANSPORTES URGENTES LTDA", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 1, vol: 2 },
+        { t: "REFRIGELO CLIMATIZACAO DE AMBIENTES S.A.", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 1, vol: 36 }
+      ];
+
+      const list = [];
+      let idCounter = 1180000;
+      specs.forEach(s => {
+        if (s.ov === 0) return;
+        const baseVol = Math.floor(s.vol / s.ov);
+        let rem = s.vol % s.ov;
+        for (let i = 0; i < s.ov; i++) {
+          const v = baseVol + (rem > 0 ? 1 : 0);
+          if (rem > 0) rem--;
+          idCounter++;
+          list.push({
+            onda: idCounter,
+            status: s.st,
+            reabastecimento: s.reb,
+            separado: s.sep,
+            pedido: "19241" + idCounter,
+            nf: idCounter + 300,
+            transportadora: s.t,
+            destinatario: "CLIENTE WMS #" + (i + 1),
+            volumes: v,
+            peso: +(v * 11.4).toFixed(2),
+            canal: s.c
+          });
+        }
+      });
+      return list;
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('wms_dashboard_data');
+      const savedMeta = localStorage.getItem('wms_dashboard_meta');
+      if (saved) {
+        rawOrders = JSON.parse(saved);
+        if (savedMeta) document.getElementById('lastUpdateInfo').innerHTML = savedMeta;
+        document.getElementById('statusBadge').textContent = "Sincronizado via LocalStorage";
+      } else {
+        rawOrders = INITIAL_SAMPLE_DATA;
+      }
+      populateCanalFilter();
+      renderDashboard();
+    });
+
+    // Drag & Drop Global
+    window.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('dropOverlay').style.display = 'flex'; });
+    window.addEventListener('dragleave', e => { if (e.target.id === 'dropOverlay') document.getElementById('dropOverlay').style.display = 'none'; });
+    window.addEventListener('drop', e => {
+      e.preventDefault();
+      document.getElementById('dropOverlay').style.display = 'none';
+      if (e.dataTransfer.files.length) processExcelFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('excelFileInput').addEventListener('change', e => {
+      if (e.target.files.length) processExcelFile(e.target.files[0]);
+    });
+
+    // Leitura do Excel do WMS via SheetJS
+    function processExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+
+          // Procura a aba 'GERENCIADOR EXPEDIÇÃO ' (com ou sem espaço) ou pega a primeira aba de dados
+          let targetSheetName = workbook.SheetNames.find(name =>
+            name.trim().toUpperCase().includes('GERENCIADOR')
+          ) || workbook.SheetNames[0];
+
+          const sheet = workbook.Sheets[targetSheetName];
+          const jsonRows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+
+          if (!jsonRows.length) {
+            alert("A planilha importada está vazia.");
+            return;
+          }
+
+          // Mapeia as colunas do WMS para o padrão do painel
+          const parsed = jsonRows
+            .filter(r => r['Transportadora'] || r['Pedido de Venda'] || r['Onda'])
+            .map(r => {
+              const qVol = Number(r['Qtde. de Volumes']) || 0;
+              const qTotProd = Number(r['Qtde. Total de Produto']) || 0;
+              const qCalc = Number(r['Qtde Volumes Calculado']);
+              // Aplica exatamente a lógica da planilha: usa Qtde Volumes Calculado se existir, senão MÁXIMO(Volumes, Total Produto)
+              const volumes = !isNaN(qCalc) && r['Qtde Volumes Calculado'] !== ""
+                ? qCalc
+                : Math.max(qVol, qTotProd);
+
+              return {
+                onda: r['Onda'] || r['idOnda'] || '-',
+                status: String(r['Status'] || '').trim().toUpperCase(),
+                reabastecimento: String(r['Reabastecimento Pendente'] || 'NÃO').trim().toUpperCase(),
+                separado: String(r['Separado'] || 'NÃO').trim().toUpperCase(),
+                pedido: String(r['Pedido de Venda'] || '-'),
+                nf: String(r['Nota Fiscal'] || '-'),
+                transportadora: String(r['Transportadora'] || 'NÃO INFORMADA').trim().toUpperCase(),
+                destinatario: String(r['Destinatário'] || '-').trim(),
+                volumes: volumes,
+                peso: Number(r['Peso (Kg)']) || 0,
+                canal: String(r['Canal de Venda'] || 'OUTROS').trim().toUpperCase()
+              };
+            });
+
+          rawOrders = parsed;
+          const now = new Date().toLocaleString('pt-BR');
+          const metaHtml = `Arquivo: <strong>${file.name}</strong><br/>Atualizado em: <strong>${now}</strong> (${parsed.length} OVs)`;
+          document.getElementById('lastUpdateInfo').innerHTML = metaHtml;
+          document.getElementById('statusBadge').textContent = "Atualizado • Tempo Real";
+
+          localStorage.setItem('wms_dashboard_data', JSON.stringify(rawOrders));
+          localStorage.setItem('wms_dashboard_meta', metaHtml);
+
+          populateCanalFilter();
+          renderDashboard();
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao ler o arquivo Excel. Verifique se é um arquivo .xlsx, .xls ou .csv válido exportado do WMS.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function resetDefaultData() {
+      localStorage.removeItem('wms_dashboard_data');
+      localStorage.removeItem('wms_dashboard_meta');
+      rawOrders = INITIAL_SAMPLE_DATA;
+      document.getElementById('lastUpdateInfo').innerHTML = `Arquivo: <strong>Painel Operacional.xlsx</strong><br/>Registros processados: <strong>${rawOrders.length} OVs</strong>`;
+      document.getElementById('statusBadge').textContent = "Base Inicial Restaurada";
+      populateCanalFilter();
+      renderDashboard();
+    }
+
+    function populateCanalFilter() {
+      const select = document.getElementById('filterCanalTransp');
+      const canais = [...new Set(rawOrders.map(o => o.canal))].sort();
+      select.innerHTML = `<option value="TODOS">Todos os Canais (${canais.join(', ')})</option>` +
+        canais.map(c => `<option value="${c}">Canal ${c}</option>`).join('');
+    }
+
+    function isPresoRemanejamento(o) {
+      if (o.separado === 'SIM') return false;
+      return (o.status === 'GERADA' && o.reabastecimento === 'SIM') || o.status === 'GERADA COM CORTE';
+    }
+
+    function formatHoursToHHMM(hours) {
+      if (!isFinite(hours) || hours <= 0) return "00:00:00";
+      const totalSeconds = Math.round(hours * 3600);
+      const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSeconds % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function renderDashboard() {
+      const canalFiltro = document.getElementById('filterCanalTransp').value;
+      const searchTransp = document.getElementById('searchTransp').value.toUpperCase();
+
+      // 1. KPIs Globais
+      const totalOV = rawOrders.length;
+      const totalVol = rawOrders.reduce((acc, o) => acc + o.volumes, 0);
+      const sepOrders = rawOrders.filter(o => o.separado === 'SIM');
+      const pendOrders = rawOrders.filter(o => o.separado !== 'SIM');
+      const remanOrders = pendOrders.filter(isPresoRemanejamento);
+
+      const sepVol = sepOrders.reduce((acc, o) => acc + o.volumes, 0);
+      const pendVol = pendOrders.reduce((acc, o) => acc + o.volumes, 0);
+      const remanVol = remanOrders.reduce((acc, o) => acc + o.volumes, 0);
+
+      const pctSep = totalVol > 0 ? (sepVol / totalVol) * 100 : 0;
+      const pctPend = totalVol > 0 ? (pendVol / totalVol) * 100 : 0;
+      const pctReman = pendVol > 0 ? (remanVol / pendVol) * 100 : 0;
+
+      document.getElementById('kpiSepVol').innerHTML = `${sepVol.toLocaleString('pt-BR')} <span style="font-size: 1rem; color: var(--muted);">/ ${totalVol.toLocaleString('pt-BR')}</span>`;
+      document.getElementById('kpiSepSub').textContent = `${pctSep.toFixed(1)}% concluído (${sepOrders.length} de ${totalOV} OVs)`;
+      document.getElementById('kpiSepBar').style.width = `${pctSep}%`;
+
+      document.getElementById('kpiPendVol').textContent = pendVol.toLocaleString('pt-BR');
+      document.getElementById('kpiPendSub').textContent = `${pctPend.toFixed(1)}% pendente (${pendOrders.length} OVs aguardando)`;
+      document.getElementById('kpiPendBar').style.width = `${pctPend}%`;
+
+      document.getElementById('kpiRemanVol').textContent = remanVol.toLocaleString('pt-BR');
+      document.getElementById('kpiRemanSub').textContent = `${pctReman.toFixed(1)}% do saldo bloqueado (${remanOrders.length} OVs)`;
+      document.getElementById('kpiRemanBar').style.width = `${pctReman}%`;
+
+      // 2. Agrupamento por Transportadora
+      const filteredForTransp = canalFiltro === 'TODOS'
+        ? rawOrders
+        : rawOrders.filter(o => o.canal === canalFiltro);
+
+      const transpMap = {};
+      const foraDaLista = new Set();
+
+      filteredForTransp.forEach(o => {
+        if (!TRANSPORTADORAS_PADRAO.includes(o.transportadora)) {
+          foraDaLista.add(o.transportadora);
+        }
+        if (!transpMap[o.transportadora]) {
+          transpMap[o.transportadora] = {
+            nome: o.transportadora, ov: 0, vol: 0,
+            sepOv: 0, sepVol: 0, faltaOv: 0, faltaVol: 0,
+            remanVol: 0, l021: 0, la21: 0
+          };
+        }
+        const t = transpMap[o.transportadora];
+        t.ov++;
+        t.vol += o.volumes;
+        if (o.separado === 'SIM') {
+          t.sepOv++;
+          t.sepVol += o.volumes;
+        } else {
+          t.faltaOv++;
+          t.faltaVol += o.volumes;
+          if (isPresoRemanejamento(o)) t.remanVol += o.volumes;
+        }
+        if (o.canal === 'L021') t.l021++;
+        if (o.canal === 'LA21') t.la21++;
+      });
+
+      const transpList = Object.values(transpMap)
+        .filter(t => t.nome.includes(searchTransp))
+        .sort((a, b) => b.vol - a.vol);
+
+      let totT = { ov: 0, vol: 0, sepOv: 0, sepVol: 0, faltaOv: 0, faltaVol: 0, remanVol: 0, l021: 0, la21: 0 };
+      const tbodyT = document.getElementById('tbodyTransportadoras');
+      tbodyT.innerHTML = transpList.map(t => {
+        totT.ov += t.ov; totT.vol += t.vol;
+        totT.sepOv += t.sepOv; totT.sepVol += t.sepVol;
+        totT.faltaOv += t.faltaOv; totT.faltaVol += t.faltaVol;
+        totT.remanVol += t.remanVol; totT.l021 += t.l021; totT.la21 += t.la21;
+
+        const pct = t.vol > 0 ? (t.sepVol / t.vol) * 100 : 0;
+        const pillClass = pct >= 75 ? 'pill-ok' : (pct >= 40 ? 'pill-warn' : 'pill-danger');
+        const isExtra = !TRANSPORTADORAS_PADRAO.includes(t.nome);
+
+        return `
+          <tr>
+            <td><strong>${t.nome}</strong> ${isExtra ? '<span class="pill pill-warn">Fora da lista</span>' : ''}</td>
+            <td class="num">${t.ov}</td>
+            <td class="num">${t.vol.toLocaleString('pt-BR')}</td>
+            <td class="num">${t.sepOv}</td>
+            <td class="num">${t.sepVol.toLocaleString('pt-BR')}</td>
+            <td class="num">${t.faltaOv}</td>
+            <td class="num"><strong>${t.faltaVol.toLocaleString('pt-BR')}</strong></td>
+            <td class="num" style="color: ${t.remanVol > 0 ? 'var(--danger)' : 'var(--muted)'};">${t.remanVol.toLocaleString('pt-BR')}</td>
+            <td class="num">${t.l021}</td>
+            <td class="num">${t.la21}</td>
+            <td class="num"><span class="pill ${pillClass}">${pct.toFixed(1)}%</span></td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="total-row">
+          <td>TOTAL GERAL</td>
+          <td class="num">${totT.ov}</td>
+          <td class="num">${totT.vol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totT.sepOv}</td>
+          <td class="num">${totT.sepVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totT.faltaOv}</td>
+          <td class="num">${totT.faltaVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totT.remanVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totT.l021}</td>
+          <td class="num">${totT.la21}</td>
+          <td class="num">${totT.vol > 0 ? ((totT.sepVol / totT.vol) * 100).toFixed(1) : 0}%</td>
+        </tr>
+      `;
+
+      const alertBox = document.getElementById('alertTransportadora');
+      if (foraDaLista.size > 0) {
+        alertBox.style.display = 'block';
+        alertBox.innerHTML = `⚠️ <strong>Alerta de Cadastro:</strong> Transportadora(s) fora da lista padrão detectada(s): <strong>${[...foraDaLista].join(', ')}</strong>.`;
+      } else {
+        alertBox.style.display = 'none';
+      }
+
+      // 3. Canal por Galpão & Remanejamento
+      const canaisUnicos = [...new Set(rawOrders.map(o => o.canal))].sort();
+      let totC = { ov: 0, vol: 0, sepVol: 0, faltaVol: 0, libVol: 0, remanVol: 0 };
+      const saldoPorCanal = {};
+
+      document.getElementById('tbodyCanais').innerHTML = canaisUnicos.map(c => {
+        const listC = rawOrders.filter(o => o.canal === c);
+        const ov = listC.length;
+        const vol = listC.reduce((a, b) => a + b.volumes, 0);
+        const sVol = listC.filter(o => o.separado === 'SIM').reduce((a, b) => a + b.volumes, 0);
+        const fList = listC.filter(o => o.separado !== 'SIM');
+        const fVol = fList.reduce((a, b) => a + b.volumes, 0);
+        const rVol = fList.filter(isPresoRemanejamento).reduce((a, b) => a + b.volumes, 0);
+        const lVol = fVol - rVol;
+
+        saldoPorCanal[c] = fVol;
+        totC.ov += ov; totC.vol += vol; totC.sepVol += sVol;
+        totC.faltaVol += fVol; totC.libVol += lVol; totC.remanVol += rVol;
+
+        const pctP = fVol > 0 ? (rVol / fVol) * 100 : 0;
+        return `
+          <tr>
+            <td><strong>${c}</strong></td>
+            <td class="num">${ov}</td>
+            <td class="num">${vol.toLocaleString('pt-BR')}</td>
+            <td class="num">${sVol.toLocaleString('pt-BR')}</td>
+            <td class="num"><strong>${fVol.toLocaleString('pt-BR')}</strong></td>
+            <td class="num" style="color: var(--success);">${lVol.toLocaleString('pt-BR')}</td>
+            <td class="num" style="color: var(--danger);">${rVol.toLocaleString('pt-BR')}</td>
+            <td class="num"><span class="pill ${pctP > 50 ? 'pill-danger' : 'pill-warn'}">${pctP.toFixed(1)}%</span></td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td class="num">${totC.ov}</td>
+          <td class="num">${totC.vol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totC.sepVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totC.faltaVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totC.libVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totC.remanVol.toLocaleString('pt-BR')}</td>
+          <td class="num">${totC.faltaVol > 0 ? ((totC.remanVol / totC.faltaVol) * 100).toFixed(1) : 0}%</td>
+        </tr>
+      `;
+
+      // 4. Dimensionamento de Mão de Obra
+      renderLaborTable(canaisUnicos, saldoPorCanal);
+
+      // 5. Tabela Detalhada de Ondas
+      renderOrdersTable();
+    }
+
+    function updateLaborParam(canal, field, value) {
+      if (!laborParams[canal]) laborParams[canal] = { prod: 40, colab: 2 };
+      laborParams[canal][field] = Math.max(0, Number(value) || 0);
+      localStorage.setItem('wms_labor_params', JSON.stringify(laborParams));
+      renderDashboard();
+    }
+
+    function renderLaborTable(canais, saldoPorCanal) {
+      let totalSaldo = 0, totalProd = 0, totalColab = 0, totalCap = 0, maxHoras = 0;
+
+      const rowsHtml = canais.map(c => {
+        if (!laborParams[c]) laborParams[c] = { prod: 40, colab: 2 };
+        const saldo = saldoPorCanal[c] || 0;
+        const prod = laborParams[c].prod;
+        const colab = laborParams[c].colab;
+        const cap = prod * colab;
+        const horas = cap > 0 ? saldo / cap : 0;
+
+        totalSaldo += saldo;
+        totalProd += prod;
+        totalColab += colab;
+        totalCap += cap;
+        if (horas > maxHoras) maxHoras = horas;
+
+        return `
+          <tr>
+            <td><strong>${c}</strong></td>
+            <td class="num">${saldo.toLocaleString('pt-BR')}</td>
+            <td class="num"><input type="number" value="${prod}" min="1" onchange="updateLaborParam('${c}', 'prod', this.value)" /></td>
+            <td class="num"><input type="number" value="${colab}" min="0" onchange="updateLaborParam('${c}', 'colab', this.value)" /></td>
+            <td class="num">${cap.toLocaleString('pt-BR')} v/h</td>
+            <td class="num"><strong>${cap > 0 ? formatHoursToHHMM(horas) : '—'}</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      const tempoFinalStr = totalCap > 0 ? formatHoursToHHMM(maxHoras) : '—';
+      document.getElementById('kpiTempoEst').textContent = tempoFinalStr;
+      document.getElementById('kpiTempoSub').textContent = `Capacidade: ${totalCap.toLocaleString('pt-BR')} vol/h (${totalColab} colaboradores)`;
+
+      document.getElementById('tbodyMaoDeObra').innerHTML = rowsHtml + `
+        <tr class="total-row">
+          <td>OPERAÇÃO PARALELA</td>
+          <td class="num">${totalSaldo.toLocaleString('pt-BR')}</td>
+          <td class="num">${totalProd}</td>
+          <td class="num">${totalColab}</td>
+          <td class="num">${totalCap.toLocaleString('pt-BR')} v/h</td>
+          <td class="num" style="color: var(--primary);">${tempoFinalStr}</td>
+        </tr>
+      `;
+    }
+
+    function setOrderFilter(filterType, btn) {
+      currentOrderFilter = filterType;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderOrdersTable();
+    }
+
+    function renderOrdersTable() {
+      const q = document.getElementById('searchOrder').value.toUpperCase();
+      let list = rawOrders;
+
+      if (currentOrderFilter === 'PENDENTES') {
+        list = list.filter(o => o.separado !== 'SIM');
+      } else if (currentOrderFilter === 'REMANEJAMENTO') {
+        list = list.filter(isPresoRemanejamento);
+      }
+
+      if (q) {
+        list = list.filter(o =>
+          String(o.onda).toUpperCase().includes(q) ||
+          String(o.pedido).toUpperCase().includes(q) ||
+          String(o.nf).toUpperCase().includes(q) ||
+          o.transportadora.includes(q) ||
+          o.destinatario.toUpperCase().includes(q)
+        );
+      }
+
+      const displayList = list.slice(0, 150);
+      document.getElementById('tbodyOrders').innerHTML = displayList.map(o => {
+        const preso = isPresoRemanejamento(o);
+        const stPill = o.separado === 'SIM'
+          ? '<span class="pill pill-ok">SEPARADO</span>'
+          : (preso ? '<span class="pill pill-danger">PRESO REMAN.</span>' : '<span class="pill pill-info">' + o.status + '</span>');
+
+        return `
+          <tr>
+            <td><strong>${o.onda}</strong></td>
+            <td>${stPill}</td>
+            <td>${o.separado}</td>
+            <td style="color: ${o.reabastecimento === 'SIM' ? 'var(--danger)' : 'var(--muted)'}; font-weight: 600;">${o.reabastecimento}</td>
+            <td><span class="pill pill-info">${o.canal}</span></td>
+            <td>${o.transportadora}</td>
+            <td>${o.pedido}</td>
+            <td>${o.nf}</td>
+            <td>${o.destinatario}</td>
+            <td class="num"><strong>${o.volumes}</strong></td>
+            <td class="num">${o.peso.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('ordersCountInfo').textContent =
+        `Exibindo ${displayList.length} de ${list.length} registros filtrados.`;
+    }
+  </script>
+</body>
+</html>
