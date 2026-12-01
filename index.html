@@ -3,169 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA LOGISTICS — Expedição &amp; Operação WMS</title>
+  <title>Leveros — Torre de Controle Operacional</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg-main: #060b14;
-      --bg-sidebar: #09101d;
-      --bg-card: #0e1729;
-      --bg-card-2: #131f37;
-      --bg-hover: #182744;
-      --border: #1e2d4a;
-      --border-strong: #2b3f66;
-      --text: #f1f5f9;
-      --text-dim: #94a3b8;
+      --bg-canvas: #070d19;
+      --bg-surface: #0f182a;
+      --bg-surface-2: #16223b;
+      --bg-hover: #1d2d4d;
+      --border: #233352;
+      --border-light: #334973;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
       --text-muted: #64748b;
-      --orange: #f97316;
-      --orange-soft: rgba(249, 115, 22, 0.16);
-      --cyan: #0ea5e9;
-      --cyan-bright: #38bdf8;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
+      --brand-primary: #0284c7;
+      --brand-accent: #38bdf8;
+      --leveros-orange: #f97316;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
     body {
-      background: var(--bg-main);
-      color: var(--text);
+      background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.12), transparent 40%), var(--bg-canvas);
+      color: var(--text-main);
       min-height: 100vh;
-      display: flex;
       font-size: 13px;
       line-height: 1.45;
     }
 
-    /* Drag & Drop Overlay */
+    /* Dropzone Overlay */
     #dropOverlay {
       display: none;
       position: fixed;
       inset: 14px;
-      background: rgba(6, 11, 20, 0.94);
-      border: 2px dashed var(--orange);
-      border-radius: 14px;
+      background: rgba(7, 13, 25, 0.94);
+      border: 2px dashed var(--brand-accent);
+      border-radius: 16px;
       z-index: 9999;
       align-items: center;
       justify-content: center;
       flex-direction: column;
       gap: 10px;
-      color: var(--orange);
+      color: var(--brand-accent);
       font-size: 1.25rem;
       font-weight: 700;
     }
 
-    /* Sidebar */
-    .sidebar {
-      width: 215px;
-      min-width: 215px;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header Executivo Leveros */
+    .top-header {
+      background: linear-gradient(90deg, rgba(15, 24, 42, 0.96), rgba(22, 34, 59, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
       justify-content: space-between;
-      padding: 16px 12px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 6px 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+
+    .leveros-mark {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 65%, #f97316 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      text-transform: uppercase;
     }
 
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #fb923c, #ea580c);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .title-block h1 {
+      font-size: 1.28rem;
       font-weight: 800;
       color: #fff;
-      font-size: 16px;
-      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
-      flex-shrink: 0;
-    }
-
-    .brand-name { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.03em; color: #fff; }
-    .brand-sub { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange); text-transform: uppercase; }
-
-    .nav-list { display: flex; flex-direction: column; gap: 4px; }
-
-    .nav-item {
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 7px;
-      color: var(--text-dim);
-      font-weight: 500;
-      font-size: 0.84rem;
-      cursor: pointer;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--brand-accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .title-block p { font-size: 0.76rem; color: var(--text-sub); margin-top: 3px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-primary), #0369a1);
+      color: #fff;
       border: none;
-      background: transparent;
-      width: 100%;
-      text-align: left;
-      transition: all 0.15s ease;
-    }
-
-    .nav-item:hover { background: var(--bg-card); color: var(--text); }
-    .nav-item.active {
-      background: var(--orange);
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
-    }
-
-    .sidebar-footer-card {
-      margin-top: 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .sf-title { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px; }
-    .sf-big { font-size: 1.05rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
-    .sf-meta { font-size: 0.72rem; color: var(--text-dim); display: flex; justify-content: space-between; margin-bottom: 6px; }
-
-    .mini-bar { height: 6px; background: var(--bg-main); border-radius: 999px; overflow: hidden; }
-    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-
-    .sf-status {
-      margin-top: 10px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: var(--green);
-      font-size: 0.72rem;
-      font-weight: 600;
-      display: flex;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
-    /* Main Workspace */
-    .main-wrap {
-      flex: 1;
-      padding: 18px 22px 24px;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .btn-outline:hover { color: #fff; border-color: var(--border-light); }
 
-    /* Top Header Bar */
-    .topbar {
+    /* Barra de Filtros & Navegação */
+    .control-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -173,544 +158,429 @@
       gap: 12px;
     }
 
-    .page-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.01em; color: #fff; text-transform: uppercase; }
-    .page-subtitle { font-size: 0.76rem; color: var(--text-dim); margin-top: 2px; }
+    .tab-nav { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .ctrl-select, .ctrl-input {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      outline: none;
-    }
-
-    .ctrl-select:focus, .ctrl-input:focus { border-color: var(--cyan-bright); }
-
-    .btn-orange {
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 7px;
+    .tab-btn {
+      background: transparent;
+      color: var(--text-sub);
+      border: 1px solid transparent;
+      border-radius: 8px;
       padding: 7px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s;
-    }
-
-    .btn-orange:hover { background: #ea580c; }
-
-    .btn-ghost {
-      background: var(--bg-card);
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn:hover { color: #fff; background: var(--bg-surface-2); }
+    .tab-btn.active {
+      background: rgba(2, 132, 199, 0.18);
+      color: var(--brand-accent);
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
-    .btn-ghost:hover { color: #fff; border-color: var(--border-strong); }
+    .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Top 7 KPI Cards Row */
-    .kpi-strip {
+    .sel, .inp {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .sel:focus, .inp:focus { border-color: var(--brand-accent); }
+
+    /* KPI Strip */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .kpi-box {
-      background: var(--bg-card);
+    .kpi-card {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 92px;
-    }
-
-    .kpi-top-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-dim);
-      white-space: nowrap;
+      border-radius: 12px;
+      padding: 14px 15px;
+      position: relative;
       overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-line, var(--brand-accent));
+    }
+    .kpi-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-sub); }
+    .kpi-val { font-size: 1.45rem; font-weight: 800; color: #fff; margin: 5px 0 3px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Gráficos de Pizza (4 Pizzas em Grade) */
+    .pie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    .kpi-ring-row { display: flex; align-items: center; gap: 9px; margin: 5px 0; }
-    .kpi-main-num { font-size: 1.15rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .kpi-delta { font-size: 0.7rem; font-weight: 700; margin-top: 2px; }
-    .kpi-foot { font-size: 0.67rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Grids */
-    .row-mid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 12px; }
-    .row-low { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 12px; }
-
-    .panel {
-      background: var(--bg-card);
+    .card {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
+      border-radius: 12px;
+      padding: 16px 18px;
     }
 
-    .panel-head {
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
       margin-bottom: 12px;
     }
+    .card-title { font-size: 0.86rem; font-weight: 800; color: #fff; letter-spacing: 0.01em; }
+    .card-caption { font-size: 0.7rem; color: var(--text-sub); }
 
-    .panel-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
-    .panel-sub { font-size: 0.7rem; color: var(--text-dim); }
-    .panel-tag-orange { font-size: 0.72rem; font-weight: 700; color: var(--orange); }
-    .panel-tag-cyan { font-size: 0.72rem; font-weight: 700; color: var(--cyan-bright); }
-
-    /* Horizontal Bars with Target Line */
-    .bar-list { display: flex; flex-direction: column; gap: 10px; position: relative; }
-    .bar-row { display: grid; grid-template-columns: 155px 1fr; align-items: center; gap: 10px; }
-    .bar-label { font-size: 0.75rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bar-track-wrap { position: relative; height: 20px; background: var(--bg-main); border-radius: 4px; overflow: visible; display: flex; align-items: center; }
-    .bar-fill {
-      height: 100%;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    .pie-box {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #fff;
-      min-width: 36px;
-      transition: width 0.35s ease;
-    }
-    .bar-val-right { margin-left: 8px; font-size: 0.74rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-    .target-line {
-      position: absolute;
-      top: -4px;
-      bottom: -4px;
-      left: 75%;
-      border-right: 2px dashed var(--orange);
-      pointer-events: none;
+      gap: 12px;
     }
 
-    /* Donut Layout */
-    .donut-wrap { display: flex; align-items: center; gap: 16px; flex: 1; }
-    .donut-legend { display: flex; flex-direction: column; gap: 7px; flex: 1; }
-    .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; gap: 8px; }
-    .legend-left { display: flex; align-items: center; gap: 7px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .legend-val { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-
-    /* Stacked Columns (Canais) */
-    .stacked-cols {
+    .pie-legend {
+      width: 100%;
       display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 165px;
-      padding-top: 16px;
-      border-bottom: 1px solid var(--border);
-      gap: 14px;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid rgba(35, 51, 82, 0.7);
+      padding-top: 10px;
     }
-    .col-group { flex: 1; max-width: 82px; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
-    .stack-box { width: 100%; height: 135px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
-    .seg-top { background: var(--orange); border-radius: 4px 4px 0 0; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; color: #fff; min-height: 16px; }
-    .seg-mid { background: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; color: #fff; min-height: 16px; }
-    .seg-bot { background: #06b6d4; border-radius: 0 0 4px 4px; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; color: #060b14; min-height: 16px; }
-    .col-axis-label { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); margin-top: 7px; }
 
-    .mix-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.7rem; color: var(--text-dim); }
+    .pie-leg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      gap: 8px;
+    }
+    .pie-leg-left { display: flex; align-items: center; gap: 7px; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .pie-leg-val { font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    /* Data Tables */
-    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    /* Grids de Análise */
+    .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
+    .grid-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* Tabelas */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
     th {
       text-align: left;
-      padding: 7px 8px;
-      color: var(--text-muted);
-      font-size: 0.67rem;
+      padding: 9px 10px;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      color: var(--text-sub);
+      background: var(--bg-surface-2);
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     td {
-      padding: 7px 8px;
-      border-bottom: 1px solid rgba(30, 45, 74, 0.55);
-      color: var(--text);
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(35, 51, 82, 0.55);
+      color: var(--text-main);
       white-space: nowrap;
     }
-    tr:hover td { background: var(--bg-card-2); }
-    tr.total-row td { background: rgba(249, 115, 22, 0.08); font-weight: 800; color: #fff; border-top: 1px solid var(--border-strong); }
+    tr:hover td { background: var(--bg-hover); }
+    tr.total-row td {
+      background: rgba(2, 132, 199, 0.12);
+      font-weight: 800;
+      color: #fff;
+      border-top: 2px solid var(--border-light);
+    }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-    .badge-pct { padding: 2px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 700; }
-    .b-ok { background: rgba(16, 185, 129, 0.15); color: var(--green); }
-    .b-warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
-    .b-bad { background: rgba(239, 68, 68, 0.16); color: var(--red); }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; display: inline-block; }
+    .p-ok { background: rgba(16, 185, 129, 0.16); color: var(--ok); }
+    .p-warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .p-bad { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+    .p-info { background: rgba(56, 189, 248, 0.16); color: var(--brand-accent); }
 
-    /* Alerts & Simulador */
-    .alert-card {
-      border-radius: 7px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      border-left: 3px solid var(--amber);
-      background: rgba(245, 158, 11, 0.09);
+    .notice {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--warn);
+      color: #fde68a;
+      font-size: 0.76rem;
+      display: none;
     }
-    .alert-card.ok {
-      border-left-color: var(--green);
-      background: rgba(16, 185, 129, 0.09);
-    }
-    .alert-title { font-size: 0.75rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
-    .alert-desc { font-size: 0.7rem; color: var(--text-dim); }
 
-    .labor-input {
-      width: 58px;
-      background: var(--bg-main);
-      border: 1px solid var(--border-strong);
+    .num-input {
+      width: 64px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
       color: #fff;
-      border-radius: 5px;
-      padding: 3px 6px;
-      font-size: 0.75rem;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
       font-weight: 700;
       text-align: right;
     }
 
-    /* Bottom Strip */
-    .bottom-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .bot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 13px;
-    }
-    .bot-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
-    .bot-val { font-size: 1rem; font-weight: 800; color: #fff; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-    .bot-sub { font-size: 0.69rem; color: var(--text-dim); }
+    .tab-pane.hidden { display: none; }
 
-    /* Section visibility for sidebar navigation */
-    .view-section.hidden { display: none; }
-
-    @media (max-width: 1180px) {
-      .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .row-mid, .row-low { grid-template-columns: 1fr; }
-      .bottom-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-equal { grid-template-columns: 1fr; }
     }
-    @media (max-width: 820px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; min-width: 100%; height: auto; position: static; }
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 680px) {
+      .kpi-grid, .pie-grid { grid-template-columns: 1fr; }
+      .app-shell { padding: 12px; }
     }
   </style>
 </head>
 <body>
-  <div id="dropOverlay">📂 Solte a planilha do WMS (.xlsx / .xls / .csv) para atualizar</div>
+  <div id="dropOverlay">📂 Solte a planilha do WMS (.xlsx / .xls / .csv) para atualizar a Leveros</div>
 
-  <!-- Sidebar Esquerda -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand-box">
-        <div class="brand-logo">A</div>
-        <div>
-          <div class="brand-name">AURA LOGISTICS</div>
-          <div class="brand-sub">Expedição WMS</div>
+  <div class="app-shell">
+    <!-- Cabeçalho Principal -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="leveros-mark">LEVEROS</div>
+        <div class="title-block">
+          <h1>
+            Torre de Controle Operacional
+            <span class="role-pill">Analista de Logística</span>
+          </h1>
+          <p id="metaCaption">Expedição, Ondas, Remanejamento e Capacidade de Separação • Base: 550 OVs</p>
         </div>
       </div>
 
-      <nav class="nav-list">
-        <button class="nav-item active" onclick="switchView('overview', this)">⊞ Painel Geral</button>
-        <button class="nav-item" onclick="switchView('carriers', this)">🚚 Transportadoras</button>
-        <button class="nav-item" onclick="switchView('warehouses', this)">🏭 Galpões &amp; Canais</button>
-        <button class="nav-item" onclick="switchView('labor', this)">⏱️ Mão de Obra</button>
-        <button class="nav-item" onclick="switchView('orders', this)">📋 Ondas &amp; Pedidos</button>
-      </nav>
-    </div>
-
-    <!-- Card Inferior da Sidebar (equivalente ao Annual Target da imagem) -->
-    <div class="sidebar-footer-card">
-      <div class="sf-title">Meta de Separação</div>
-      <div class="sf-big" id="sbTotalVol">1.880 Vol.</div>
-      <div class="sf-meta">
-        <span>Separado</span>
-        <span id="sbPctSep" style="color: var(--green); font-weight: 700;">58.5%</span>
-      </div>
-      <div class="mini-bar">
-        <div class="mini-bar-fill" id="sbBarSep" style="width: 58.5%; background: var(--orange);"></div>
-      </div>
-      <div class="sf-meta" style="margin-top: 8px;">
-        <span id="sbSepText">1.099 / 1.880</span>
-        <span id="sbPendText">781 rest.</span>
-      </div>
-      <div class="sf-status" id="sbStatusBox">
-        <span>●</span> <span id="sbStatusText">Operação em Andamento</span>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Área Principal -->
-  <main class="main-wrap">
-    <!-- Topbar -->
-    <header class="topbar">
-      <div>
-        <div class="page-title">Painel Operacional de Expedição &amp; Ondas</div>
-        <div class="page-subtitle" id="headerSub">Monitoramento de Separação, Gargalos de Remanejamento e Capacidade • Base: 550 OVs</div>
-      </div>
-
-      <div class="toolbar">
-        <select id="filterCanal" class="ctrl-select" onchange="renderAll()">
-          <option value="TODOS">Canal: Todos</option>
-        </select>
-        <select id="filterStatus" class="ctrl-select" onchange="renderAll()">
-          <option value="TODOS">Status: Todos</option>
-          <option value="PENDENTE">Apenas Não Separados</option>
-          <option value="SEPARADO">Apenas Separados</option>
-          <option value="REMANEJAMENTO">Presos em Remanejamento</option>
-        </select>
-        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none;" />
-        <button class="btn-orange" onclick="document.getElementById('fileInput').click()">📤 Importar Excel WMS</button>
-        <button class="btn-ghost" onclick="resetDemo()" title="Restaurar base inicial">↺ Base</button>
+      <div class="header-actions">
+        <input type="file" id="wmsFile" accept=".xlsx,.xls,.csv" style="display:none;" />
+        <button class="btn-primary" onclick="document.getElementById('wmsFile').click()">📥 Carregar Planilha WMS</button>
+        <button class="btn-outline" onclick="resetBase()">↺ Base Inicial</button>
       </div>
     </header>
 
-    <!-- Faixa de 7 KPIs no Topo (com anéis circulares) -->
-    <section class="kpi-strip" id="kpiStrip"></section>
-
-    <!-- VIEW 1: PAINEL GERAL (Layout completo inspirado na imagem) -->
-    <div id="view-overview" class="view-section">
-      <!-- Linha Intermediária: Barras Horizontais | Rosca | Colunas Empilhadas -->
-      <div class="row-mid">
-        <!-- Card 1: Volumes por Transportadora -->
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Volumes por Transportadora</div>
-              <div class="panel-sub">Distribuição de volumes e % separado</div>
-            </div>
-            <div class="panel-tag-orange">Meta Separação: 75%</div>
-          </div>
-          <div class="bar-list" id="carrierBars"></div>
-        </div>
-
-        <!-- Card 2: Participação de Volumes (Donut) -->
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Share de Volumes por Carrier</div>
-              <div class="panel-sub">Participação sobre o total expedido</div>
-            </div>
-            <div class="panel-tag-cyan" id="donutTotalTag">1.880 VOL</div>
-          </div>
-          <div class="donut-wrap" id="donutChart"></div>
-        </div>
-
-        <!-- Card 3: Status / Canal por Galpão -->
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Composição por Canal (Vol.)</div>
-              <div class="panel-sub">Separado • Liberado • Preso Reman.</div>
-            </div>
-            <div class="panel-tag-cyan">WMS Galpões</div>
-          </div>
-          <div class="stacked-cols" id="canalStackedCols"></div>
-          <div class="mix-legend">
-            <span><i class="dot" style="background: var(--orange); display:inline-block;"></i> Preso Reman.</span>
-            <span><i class="dot" style="background: #2563eb; display:inline-block;"></i> Liberado</span>
-            <span><i class="dot" style="background: #06b6d4; display:inline-block;"></i> Separado</span>
-          </div>
-        </div>
+    <!-- Barra de Abas e Filtros -->
+    <div class="control-bar">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="openTab('geral', this)">Visão Geral</button>
+        <button class="tab-btn" onclick="openTab('transportadoras', this)">Transportadoras</button>
+        <button class="tab-btn" onclick="openTab('galpoes', this)">Galpões &amp; Mão de Obra</button>
+        <button class="tab-btn" onclick="openTab('ondas', this)">Ondas &amp; Pedidos</button>
       </div>
 
-      <!-- Linha Inferior: Tabela Transportadoras | Mão de Obra | Alertas Operacionais -->
-      <div class="row-low" style="margin-top: 12px;">
-        <!-- Tabela Comparativa por Transportadora -->
-        <div class="panel" style="overflow-x: auto;">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Resumo por Transportadora</div>
-              <div class="panel-sub">OVs, volumes separados, pendentes e bloqueios</div>
-            </div>
-            <span class="panel-tag-orange" id="carrierCountTag">7 carriers</span>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Transportadora</th>
-                <th class="num">OVs</th>
-                <th class="num">Vol. Total</th>
-                <th class="num">Sep. (Vol)</th>
-                <th class="num">Falta (Vol)</th>
-                <th class="num">% Sep.</th>
-              </tr>
-            </thead>
-            <tbody id="overviewCarrierTable"></tbody>
-          </table>
-        </div>
-
-        <!-- Simulador de Mão de Obra -->
-        <div class="panel" style="overflow-x: auto;">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Tempo para Finalizar (Mão de Obra)</div>
-              <div class="panel-sub">Edite produtividade (vol/h) e equipe</div>
-            </div>
-            <span class="panel-tag-cyan" id="laborTotalTimeTag">02:32:00</span>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Canal</th>
-                <th class="num">Saldo</th>
-                <th class="num">Vol/h</th>
-                <th class="num">Colab.</th>
-                <th class="num">Tempo</th>
-              </tr>
-            </thead>
-            <tbody id="overviewLaborTable"></tbody>
-          </table>
-        </div>
-
-        <!-- Alertas Operacionais -->
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Alertas &amp; Gargalos WMS</div>
-              <div class="panel-sub">Diagnóstico automático da operação</div>
-            </div>
-            <span class="panel-tag-orange">Tempo Real</span>
-          </div>
-          <div id="alertsFeed"></div>
-        </div>
+      <div class="filter-group">
+        <select id="selCanal" class="sel" onchange="refreshPanel()">
+          <option value="TODOS">Todos os Canais</option>
+        </select>
+        <select id="selTransportadora" class="sel" onchange="refreshPanel()">
+          <option value="TODAS">Todas as Transportadoras</option>
+        </select>
+        <select id="selSituacao" class="sel" onchange="refreshPanel()">
+          <option value="TODAS">Todas as Situações</option>
+          <option value="PENDENTE">Falta Separar</option>
+          <option value="REMANEJAMENTO">Preso em Remanejamento</option>
+          <option value="LIBERADO">Liberado p/ Separar</option>
+          <option value="SEPARADO">Separação Concluída</option>
+        </select>
       </div>
     </div>
 
-    <!-- VIEW 2: TRANSPORTADORAS COMPLETA -->
-    <div id="view-carriers" class="view-section hidden">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Detalhamento Completo por Transportadora</div>
-            <div class="panel-sub">Visão consolidada de OVs, volumes, remanejamento e canais L021 / LA21</div>
+    <!-- 6 KPIs Operacionais -->
+    <section class="kpi-grid" id="kpiRow"></section>
+
+    <!-- ABA 1: VISÃO GERAL (4 Gráficos de Pizza + Resumos) -->
+    <div id="pane-geral" class="tab-pane">
+      <section class="pie-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Separação de Volumes</div>
+            <div class="card-caption">Concluído vs. Falta</div>
           </div>
-          <input type="text" id="searchCarrierInput" class="ctrl-input" placeholder="Filtrar transportadora..." onkeyup="renderAll()" />
+          <div class="pie-box" id="pieSeparacao"></div>
         </div>
-        <div style="overflow-x: auto;">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Saldo a Separar</div>
+            <div class="card-caption">Remanejamento vs. Liberado</div>
+          </div>
+          <div class="pie-box" id="pieSaldo"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Volumes por Transportadora</div>
+            <div class="card-caption">Participação (%)</div>
+          </div>
+          <div class="pie-box" id="pieTransportadora"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Volumes por Canal</div>
+            <div class="card-caption">Galpões L021 / LA21</div>
+          </div>
+          <div class="pie-box" id="pieCanal"></div>
+        </div>
+      </section>
+
+      <section class="grid-2" style="margin-top: 14px;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Resumo de Expedição por Transportadora</div>
+            <div class="card-caption">OVs, Volumes e Status de Separação</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transportadora</th>
+                  <th class="num">OV</th>
+                  <th class="num">Vol. Total</th>
+                  <th class="num">Sep. (Vol)</th>
+                  <th class="num">Falta (Vol)</th>
+                  <th class="num">Reman. (Vol)</th>
+                  <th class="num">% Sep.</th>
+                </tr>
+              </thead>
+              <tbody id="tbResumoTransp"></tbody>
+            </table>
+          </div>
+          <div class="notice" id="alertaForaLista"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Dimensionamento de Mão de Obra</div>
+            <div class="card-caption">Ajuste vol/h e colaboradores</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Canal</th>
+                  <th class="num">Falta (Vol)</th>
+                  <th class="num">Vol/h</th>
+                  <th class="num">Colab.</th>
+                  <th class="num">Tempo</th>
+                </tr>
+              </thead>
+              <tbody id="tbResumoMaoObra"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABA 2: TRANSPORTADORAS -->
+    <div id="pane-transportadoras" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Detalhamento de Expedição por Transportadora</div>
+            <div class="card-caption">Visão analítica de OVs, volumes separados, pendentes, bloqueios e canais</div>
+          </div>
+          <input type="text" id="buscaTransp" class="inp" placeholder="Buscar transportadora..." onkeyup="refreshPanel()" />
+        </div>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Transportadora</th>
                 <th class="num">OV Total</th>
-                <th class="num">Vol. Total</th>
+                <th class="num">Volumes Total</th>
                 <th class="num">Sep. (OV)</th>
                 <th class="num">Sep. (Vol)</th>
                 <th class="num">Falta (OV)</th>
                 <th class="num">Falta (Vol)</th>
-                <th class="num">Preso Reman.</th>
+                <th class="num">Preso Reman. (Vol)</th>
                 <th class="num">L021</th>
                 <th class="num">LA21</th>
-                <th class="num">% Concluído</th>
-              </tr>
-            </thead>
-            <tbody id="fullCarrierTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- VIEW 3: GALPÕES & CANAIS -->
-    <div id="view-warehouses" class="view-section hidden">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Canal de Venda por Galpão — Liberado vs. Preso em Remanejamento</div>
-            <div class="panel-sub">Identificação de volumes prontos para separação vs. bloqueados por reabastecimento/corte</div>
-          </div>
-        </div>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Canal / Galpão</th>
-                <th class="num">Total OVs</th>
-                <th class="num">Total Vol.</th>
-                <th class="num">Separado (Vol)</th>
                 <th class="num">% Separado</th>
-                <th class="num">Falta (OV)</th>
-                <th class="num">Falta (Vol)</th>
-                <th class="num">Liberado (Vol)</th>
-                <th class="num">Preso Reman. (Vol)</th>
-                <th class="num">% Preso</th>
               </tr>
             </thead>
-            <tbody id="warehouseTable"></tbody>
+            <tbody id="tbCompletaTransp"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- VIEW 4: MÃO DE OBRA -->
-    <div id="view-labor" class="view-section hidden">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Dimensionamento de Equipe e Tempo Estimado de Separação</div>
-            <div class="panel-sub">Ajuste produtividade e colaboradores para simular cenários de fechamento de corte</div>
+    <!-- ABA 3: GALPÕES & MÃO DE OBRA -->
+    <div id="pane-galpoes" class="tab-pane hidden">
+      <div class="grid-equal">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Canal por Galpão: Liberado vs. Preso em Remanejamento</div>
+            <div class="card-caption">Diagnóstico de bloqueio de estoque</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Canal</th>
+                  <th class="num">Total Vol.</th>
+                  <th class="num">Separado</th>
+                  <th class="num">Falta</th>
+                  <th class="num">Liberado</th>
+                  <th class="num">Preso Reman.</th>
+                  <th class="num">% Preso</th>
+                </tr>
+              </thead>
+              <tbody id="tbGalpoes"></tbody>
+            </table>
           </div>
         </div>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Canal / Operação</th>
-                <th class="num">Falta Separar (Vol)</th>
-                <th class="num">Produtividade (Vol/h/colab)</th>
-                <th class="num">Colaboradores</th>
-                <th class="num">Capacidade (Vol/h)</th>
-                <th class="num">Tempo Estimado (hh:mm:ss)</th>
-              </tr>
-            </thead>
-            <tbody id="fullLaborTable"></tbody>
-          </table>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Simulador de Capacidade para Finalizar Separação</div>
+            <div class="card-caption">Galpões em operação paralela</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Canal</th>
+                  <th class="num">Saldo (Vol)</th>
+                  <th class="num">Prod. (Vol/h)</th>
+                  <th class="num">Colaboradores</th>
+                  <th class="num">Capacidade</th>
+                  <th class="num">Tempo (hh:mm:ss)</th>
+                </tr>
+              </thead>
+              <tbody id="tbCompletaMaoObra"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- VIEW 5: ONDAS & PEDIDOS -->
-    <div id="view-orders" class="view-section hidden">
-      <div class="panel">
-        <div class="panel-head">
+    <!-- ABA 4: ONDAS & PEDIDOS -->
+    <div id="pane-ondas" class="tab-pane hidden">
+      <div class="card">
+        <div class="card-header">
           <div>
-            <div class="panel-title">Ordens de Venda / Ondas do Gerenciador de Expedição</div>
-            <div class="panel-sub">Consulta rápida por Onda, Pedido, NF, Transportadora ou Cliente</div>
+            <div class="card-title">Gerenciador de Expedição — Ondas e Ordens de Venda</div>
+            <div class="card-caption">Pesquisa por Onda, Pedido de Venda, Nota Fiscal ou Destinatário</div>
           </div>
-          <input type="text" id="searchOrderInput" class="ctrl-input" placeholder="Buscar onda, pedido, NF, cliente..." onkeyup="renderOrdersTable()" />
+          <input type="text" id="buscaOnda" class="inp" placeholder="Pesquisar onda, pedido, NF, cliente..." onkeyup="renderOndas()" />
         </div>
-        <div style="overflow-x: auto; max-height: 460px; overflow-y: auto;">
+        <div class="table-wrap" style="max-height: 460px; overflow-y: auto;">
           <table>
             <thead>
               <tr>
                 <th>Onda</th>
-                <th>Status</th>
+                <th>Situação</th>
+                <th>Status WMS</th>
                 <th>Separado</th>
                 <th>Reabast. Pend.</th>
                 <th>Canal</th>
@@ -722,19 +592,16 @@
                 <th class="num">Peso (Kg)</th>
               </tr>
             </thead>
-            <tbody id="ordersTableBody"></tbody>
+            <tbody id="tbOndas"></tbody>
           </table>
         </div>
-        <div id="ordersFooterNote" style="margin-top: 8px; font-size: 0.72rem; color: var(--text-muted);"></div>
+        <div id="contadorOndas" style="margin-top: 8px; font-size: 0.74rem; color: var(--text-muted);"></div>
       </div>
     </div>
-
-    <!-- Barra Inferior de Indicadores Rápidos (equivalente à faixa inferior da imagem) -->
-    <section class="bottom-strip" id="bottomStrip"></section>
-  </main>
+  </div>
 
   <script>
-    const PADRAO_CARRIERS = [
+    const TRANSPORTADORAS_HOMOLOGADAS = [
       "TRANSPORTADORA M.M.A LTDA",
       "JAWA TRANSPORTES LTDA",
       "BRASPRESS TRANSPORTES URGENTES LTDA",
@@ -743,18 +610,18 @@
       "RODONAVES AGRO"
     ];
 
-    const DONUT_COLORS = ["#f97316", "#38bdf8", "#06b6d4", "#eab308", "#10b981", "#818cf8", "#f43f5e"];
+    const PALETTE = ["#0284c7", "#f97316", "#10b981", "#8b5cf6", "#eab308", "#06b6d4", "#ec4899"];
 
-    let laborConfig = JSON.parse(localStorage.getItem("aura_wms_labor")) || {
+    let maoObraCfg = JSON.parse(localStorage.getItem("leveros_tco_mo")) || {
       "L021": { prod: 50, colab: 8 },
       "LA21": { prod: 35, colab: 3 }
     };
 
-    const DEMO_ORDERS = buildDemoOrders();
-    let ordersData = [];
+    const BASE_INICIAL = criarBaseInicial();
+    let dadosOperacao = [];
 
-    function buildDemoOrders() {
-      const blocks = [
+    function criarBaseInicial() {
+      const grupos = [
         { t: "RODONAVES AGRO", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 105, vol: 340 },
         { t: "RODONAVES AGRO", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 18, vol: 64 },
         { t: "RODONAVES AGRO", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 24, vol: 110 },
@@ -793,76 +660,76 @@
         { t: "REFRIGELO CLIMATIZACAO DE AMBIENTES S.A.", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 1, vol: 36 }
       ];
 
-      const out = [];
-      let onda = 1180000;
-      blocks.forEach(b => {
-        if (!b.ov) return;
-        const q = Math.floor(b.vol / b.ov);
-        let r = b.vol % b.ov;
-        for (let i = 0; i < b.ov; i++) {
-          const v = q + (r > 0 ? 1 : 0);
-          if (r > 0) r--;
-          onda++;
-          out.push({
-            onda,
-            status: b.st,
-            reabastecimento: b.reb,
-            separado: b.sep,
-            pedido: "19241" + onda,
-            nf: onda + 300,
-            transportadora: b.t,
-            destinatario: "DESTINATÁRIO WMS #" + (i + 1),
-            volumes: v,
-            peso: +(v * 11.4).toFixed(1),
-            canal: b.c
+      const itens = [];
+      let numOnda = 1180000;
+      grupos.forEach(g => {
+        if (!g.ov) return;
+        const baseQ = Math.floor(g.vol / g.ov);
+        let resto = g.vol % g.ov;
+        for (let i = 0; i < g.ov; i++) {
+          const vol = baseQ + (resto > 0 ? 1 : 0);
+          if (resto > 0) resto--;
+          numOnda++;
+          itens.push({
+            onda: numOnda,
+            status: g.st,
+            reabastecimento: g.reb,
+            separado: g.sep,
+            pedido: "19241" + numOnda,
+            nf: numOnda + 300,
+            transportadora: g.t,
+            destinatario: "CLIENTE LEVEROS #" + (i + 1),
+            volumes: vol,
+            peso: +(vol * 14.66).toFixed(2),
+            canal: g.c
           });
         }
       });
-      return out;
+      return itens;
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem("aura_wms_orders");
-      const savedSub = localStorage.getItem("aura_wms_sub");
-      if (saved) {
-        ordersData = JSON.parse(saved);
-        if (savedSub) document.getElementById("headerSub").textContent = savedSub;
+      const salvo = localStorage.getItem("leveros_tco_dados");
+      const metaSalvo = localStorage.getItem("leveros_tco_meta");
+      if (salvo) {
+        dadosOperacao = JSON.parse(salvo);
+        if (metaSalvo) document.getElementById("metaCaption").textContent = metaSalvo;
       } else {
-        ordersData = DEMO_ORDERS;
+        dadosOperacao = BASE_INICIAL;
       }
-      populateCanais();
-      renderAll();
+      popularFiltros();
+      refreshPanel();
     });
 
-    function switchView(viewName, btn) {
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+    function openTab(tabId, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
-      document.getElementById("view-" + viewName).classList.remove("hidden");
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("pane-" + tabId).classList.remove("hidden");
     }
 
-    // Drag & Drop + File Input
+    // Drag & Drop + File Upload
     window.addEventListener("dragover", e => { e.preventDefault(); document.getElementById("dropOverlay").style.display = "flex"; });
     window.addEventListener("dragleave", e => { if (e.target.id === "dropOverlay") document.getElementById("dropOverlay").style.display = "none"; });
     window.addEventListener("drop", e => {
       e.preventDefault();
       document.getElementById("dropOverlay").style.display = "none";
-      if (e.dataTransfer.files.length) handleExcel(e.dataTransfer.files[0]);
+      if (e.dataTransfer.files.length) lerPlanilha(e.dataTransfer.files[0]);
     });
-    document.getElementById("fileInput").addEventListener("change", e => {
-      if (e.target.files.length) handleExcel(e.target.files[0]);
+    document.getElementById("wmsFile").addEventListener("change", e => {
+      if (e.target.files.length) lerPlanilha(e.target.files[0]);
     });
 
-    function handleExcel(file) {
+    function lerPlanilha(file) {
       const reader = new FileReader();
       reader.onload = e => {
         try {
-          const data = new Uint8Array(e.target.result);
-          const wb = XLSX.read(data, { type: "array" });
-          const sheetName = wb.SheetNames.find(n => n.trim().toUpperCase().includes("GERENCIADOR")) || wb.SheetNames[0];
-          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
+          const bytes = new Uint8Array(e.target.result);
+          const wb = XLSX.read(bytes, { type: "array" });
+          const abaAlvo = wb.SheetNames.find(n => n.trim().toUpperCase().includes("GERENCIADOR")) || wb.SheetNames[0];
+          const linhas = XLSX.utils.sheet_to_json(wb.Sheets[abaAlvo], { defval: "" });
 
-          const parsed = rows
+          const convertidos = linhas
             .filter(r => r["Transportadora"] || r["Pedido de Venda"] || r["Onda"])
             .map(r => {
               const qVol = Number(r["Qtde. de Volumes"]) || 0;
@@ -885,79 +752,494 @@
               };
             });
 
-          ordersData = parsed;
-          const stamp = new Date().toLocaleString("pt-BR");
-          const subText = `Arquivo: ${file.name} • Atualizado: ${stamp} •${parsed.length} OVs`;
-          document.getElementById("headerSub").textContent = subText;
-          localStorage.setItem("aura_wms_orders", JSON.stringify(ordersData));
-          localStorage.setItem("aura_wms_sub", subText);
-          populateCanais();
-          renderAll();
+          dadosOperacao = convertidos;
+          const hora = new Date().toLocaleString("pt-BR");
+          const caption = `Planilha: ${file.name} • Atualizado em ${hora} • ${convertidos.length} OVs`;
+          document.getElementById("metaCaption").textContent = caption;
+          localStorage.setItem("leveros_tco_dados", JSON.stringify(dadosOperacao));
+          localStorage.setItem("leveros_tco_meta", caption);
+          popularFiltros();
+          refreshPanel();
         } catch (err) {
-          alert("Não foi possível ler a planilha. Verifique o formato (.xlsx, .xls ou .csv).");
+          alert("Erro ao ler o arquivo. Utilize uma planilha .xlsx, .xls ou .csv válida.");
         }
       };
       reader.readAsArrayBuffer(file);
     }
 
-    function resetDemo() {
-      localStorage.removeItem("aura_wms_orders");
-      localStorage.removeItem("aura_wms_sub");
-      ordersData = DEMO_ORDERS;
-      document.getElementById("headerSub").textContent = `Base Inicial: Painel Operacional.xlsx • ${ordersData.length} OVs`;
-      populateCanais();
-      renderAll();
+    function resetBase() {
+      localStorage.removeItem("leveros_tco_dados");
+      localStorage.removeItem("leveros_tco_meta");
+      dadosOperacao = BASE_INICIAL;
+      document.getElementById("metaCaption").textContent = `Expedição, Ondas, Remanejamento e Capacidade de Separação • Base: ${dadosOperacao.length} OVs`;
+      popularFiltros();
+      refreshPanel();
     }
 
-    function populateCanais() {
-      const sel = document.getElementById("filterCanal");
-      const canais = [...new Set(ordersData.map(o => o.canal))].sort();
-      sel.innerHTML = `<option value="TODOS">Canal: Todos</option>` +
-        canais.map(c => `<option value="${c}">Canal: ${c}</option>`).join(""); }  function isPreso(o) { if (o.separado === "SIM") return false; return (o.status === "GERADA" && o.reabastecimento === "SIM") \vert{}\vert{} o.status === "GERADA COM CORTE"; }  function fmtNum(n) { return Number(n \vert{}\vert{} 0).toLocaleString("pt-BR"); }  function fmtHoras(h) { if (!isFinite(h) \vert{}\vert{} h <= 0) return "00:00:00"; const seg = Math.round(h * 3600); const hh = String(Math.floor(seg / 3600)).padStart(2, "0"); const mm = String(Math.floor((seg \% 3600) / 60)).padStart(2, "0"); const ss = String(seg \% 60).padStart(2, "0"); return `${hh}:${mm}:${ss}`;
+    function popularFiltros() {
+      const selC = document.getElementById("selCanal");
+      const selT = document.getElementById("selTransportadora");
+      const canais = [...new Set(dadosOperacao.map(o => o.canal))].sort();
+      const transps = [...new Set(dadosOperacao.map(o => o.transportadora))].sort();
+
+      selC.innerHTML = `<option value="TODOS">Todos os Canais</option>` +
+        canais.map(c => `<option value="${c}">Canal ${c}</option>`).join("");
+
+      selT.innerHTML = `<option value="TODAS">Todas as Transportadoras</option>` +
+        transps.map(t => `<option value="${t}">${t}</option>`).join("");
     }
 
-    function ringSvg(pct, color) {
-      const clamped = Math.max(0, Math.min(100, pct));
-      const r = 15;
-      const c = 2 * Math.PI * r;
-      const dash = (clamped / 100) * c;
-      return `
-        <svg width="38" height="38" viewBox="0 0 38 38" style="flex-shrink:0;">
-          <circle cx="19" cy="19" r="${r}" fill="none" stroke="#1e2d4a" stroke-width="4" />
-          <circle cx="19" cy="19" r="${r}" fill="none" stroke="${color}" stroke-width="4"
-            stroke-dasharray="${dash.toFixed(1)}${c.toFixed(1)}"
-            transform="rotate(-90 19 19)" stroke-linecap="round" />
-          <text x="19" y="21.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">${Math.round(clamped)}%</text>
+    function isPresoRemanejamento(o) {
+      if (o.separado === "SIM") return false;
+      return (o.status === "GERADA" && o.reabastecimento === "SIM") || o.status === "GERADA COM CORTE";
+    }
+
+    function situacaoItem(o) {
+      if (o.separado === "SIM") return "SEPARADO";
+      return isPresoRemanejamento(o) ? "REMANEJAMENTO" : "LIBERADO";
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("pt-BR");
+    }
+
+    function fmtTempo(horas) {
+      if (!isFinite(horas) || horas <= 0) return "00:00:00";
+      const seg = Math.round(horas * 3600);
+      const h = String(Math.floor(seg / 3600)).padStart(2, "0");
+      const m = String(Math.floor((seg % 3600) / 60)).padStart(2, "0");
+      const s = String(seg % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    // Gráfico de Pizza SVG puro com fatias e legenda
+    function criarGraficoPizza(containerId, fatias, totalTexto) {
+      const el = document.getElementById(containerId);
+      const soma = fatias.reduce((acc, f) => acc + f.valor, 0);
+
+      if (!soma) {
+        el.innerHTML = `<div style="padding:36px 0; color:var(--text-muted); font-size:0.78rem;">Sem volumes no filtro selecionado.</div>`;
+        return;
+      }
+
+      const cx = 74, cy = 74, r = 64;
+      let anguloAtual = -Math.PI / 2;
+
+      const paths = fatias.filter(f => f.valor > 0).map((f, i) => {
+        const frac = f.valor / soma;
+        const anguloFim = anguloAtual + frac * Math.PI * 2;
+        const x1 = cx + r * Math.cos(anguloAtual);
+        const y1 = cy + r * Math.sin(anguloAtual);
+        const x2 = cx + r * Math.cos(anguloFim);
+        const y2 = cy + r * Math.sin(anguloFim);
+        const largeArc = frac > 0.5 ? 1 : 0;
+        const cor = f.cor || PALETTE[i % PALETTE.length];
+
+        let d;
+        if (frac >= 0.9999) {
+          d = `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`;
+        } else {
+          d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+        }
+
+        anguloAtual = anguloFim;
+        return `<path d="${d}" fill="${cor}" stroke="#0f182a" stroke-width="2"><title>${f.rotulo}: ${fmt(f.valor)} (${(frac * 100).toFixed(1)}%)</title></path>`;
+      }).join("");
+
+      const legenda = fatias.map((f, i) => {
+        const cor = f.cor || PALETTE[i % PALETTE.length];
+        const pct = ((f.valor / soma) * 100).toFixed(1);
+        return `
+          <div class="pie-leg-row">
+            <div class="pie-leg-left">
+              <span class="swatch" style="background:${cor};"></span>
+              <span title="${f.rotulo}">${f.rotulo}</span>
+            </div>
+            <div class="pie-leg-val">${fmt(f.valor)} <span style="color:var(--text-muted);">(${pct}%)</span></div>
+          </div>
+        `;
+      }).join("");
+
+      el.innerHTML = `
+        <svg width="148" height="148" viewBox="0 0 148 148">
+          ${paths}
         </svg>
+        <div style="font-size:0.72rem; font-weight:700; color:var(--brand-accent);">${totalTexto || fmt(soma) + " vol."}</div>
+        <div class="pie-legend">${legenda}</div>
       `;
     }
 
-    function renderAll() {
-      const canalSel = document.getElementById("filterCanal").value;
-      const statusSel = document.getElementById("filterStatus").value;
-      const searchCarrier = (document.getElementById("searchCarrierInput")?.value || "").toUpperCase();
+    function refreshPanel() {
+      const canalF = document.getElementById("selCanal").value;
+      const transpF = document.getElementById("selTransportadora").value;
+      const sitF = document.getElementById("selSituacao").value;
+      const buscaT = (document.getElementById("buscaTransp")?.value || "").toUpperCase();
 
-      // Base filtrada por canal para gráficos e KPIs
-      const base = canalSel === "TODOS" ? ordersData : ordersData.filter(o => o.canal === canalSel);
+      const filtrados = dadosOperacao.filter(o => {
+        if (canalF !== "TODOS" && o.canal !== canalF) return false;
+        if (transpF !== "TODAS" && o.transportadora !== transpF) return false;
+        const sit = situacaoItem(o);
+        if (sitF === "PENDENTE" && sit === "SEPARADO") return false;
+        if (sitF === "REMANEJAMENTO" && sit !== "REMANEJAMENTO") return false;
+        if (sitF === "LIBERADO" && sit !== "LIBERADO") return false;
+        if (sitF === "SEPARADO" && sit !== "SEPARADO") return false;
+        return true;
+      });
 
-      const totalOV = base.length;
-      const totalVol = base.reduce((s, o) => s + o.volumes, 0);
-      const sepList = base.filter(o => o.separado === "SIM");
-      const pendList = base.filter(o => o.separado !== "SIM");
-      const remanList = pendList.filter(isPreso);
-      const libList = pendList.filter(o => !isPreso(o));
+      const totOV = filtrados.length;
+      const totVol = filtrados.reduce((s, o) => s + o.volumes, 0);
+      const totPeso = filtrados.reduce((s, o) => s + o.peso, 0);
+
+      const sepList = filtrados.filter(o => o.separado === "SIM");
+      const pendList = filtrados.filter(o => o.separado !== "SIM");
+      const remanList = pendList.filter(isPresoRemanejamento);
+      const libList = pendList.filter(o => !isPresoRemanejamento(o));
 
       const sepVol = sepList.reduce((s, o) => s + o.volumes, 0);
       const pendVol = pendList.reduce((s, o) => s + o.volumes, 0);
       const remanVol = remanList.reduce((s, o) => s + o.volumes, 0);
       const libVol = libList.reduce((s, o) => s + o.volumes, 0);
-      const pesoTotal = base.reduce((s, o) => s + o.peso, 0);
 
-      const pctSep = totalVol > 0 ? (sepVol / totalVol) * 100 : 0;
-      const pctPend = totalVol > 0 ? (pendVol / totalVol) * 100 : 0;
+      const pctSep = totVol > 0 ? (sepVol / totVol) * 100 : 0;
+      const pctPend = totVol > 0 ? (pendVol / totVol) * 100 : 0;
       const pctReman = pendVol > 0 ? (remanVol / pendVol) * 100 : 0;
-      const pctLib = pendVol > 0 ? (libVol / pendVol) * 100 : 0;
 
-      // Sidebar resumo
-      document.getElementById("sbTotalVol").textContent = `${fmtNum(totalVol)} Vol.`; document.getElementById("sbPctSep").textContent = `${pctSep.toFixed(1)}%`;
-      document.getElementById("sbBarSep").style.width = `${pctSep}\%`; document.getElementById("sbSepText").textContent = `${fmtNum(sepVol
+      // 6 KPIs
+      document.getElementById("kpiRow").innerHTML = `
+        <div class="kpi-card" style="--accent-line: var(--brand-accent);">
+          <div class="kpi-lbl">Total de OVs / Ondas</div>
+          <div class="kpi-val">${fmt(totOV)}</div>
+          <div class="kpi-sub">${fmt(totVol)} volumes totais</div>
+        </div>
+        <div class="kpi-card" style="--accent-line: var(--ok);">
+          <div class="kpi-lbl">Separação Concluída</div>
+          <div class="kpi-val" style="color:var(--ok);">${fmt(sepVol)}</div>
+          <div class="kpi-sub">${pctSep.toFixed(1)}% dos volumes (${sepList.length} OVs)</div>
+        </div>
+        <div class="kpi-card" style="--accent-line: var(--warn);">
+          <div class="kpi-lbl">Falta Separar</div>
+          <div class="kpi-val" style="color:var(--warn);">${fmt(pendVol)}</div>
+          <div class="kpi-sub">${pctPend.toFixed(1)}% pendente (${pendList.length} OVs)</div>
+        </div>
+        <div class="kpi-card" style="--accent-line: var(--danger);">
+          <div class="kpi-lbl">Preso em Remanejamento</div>
+          <div class="kpi-val" style="color:var(--danger);">${fmt(remanVol)}</div>
+          <div class="kpi-sub">${pctReman.toFixed(1)}% do saldo (${remanList.length} OVs)</div>
+        </div>
+        <div class="kpi-card" style="--accent-line: var(--leveros-orange);">
+          <div class="kpi-lbl">Liberado p/ Separar</div>
+          <div class="kpi-val" style="color:var(--leveros-orange);">${fmt(libVol)}</div>
+          <div class="kpi-sub">${libList.length} OVs aptas para coleta</div>
+        </div>
+        <div class="kpi-card" style="--accent-line: var(--purple);">
+          <div class="kpi-lbl">Peso Total Operacional</div>
+          <div class="kpi-val">${(totPeso / 1000).toFixed(1)} t</div>
+          <div class="kpi-sub">${fmt(Math.round(totPeso))} kg calculados</div>
+        </div>
+      `;
+
+      // Pizza 1: Separação
+      criarGraficoPizza("pieSeparacao", [
+        { rotulo: "Já separado", valor: sepVol, cor: "#10b981" },
+        { rotulo: "Falta separar", valor: pendVol, cor: "#f97316" }
+      ], `Total: ${fmt(totVol)} volumes`);
+
+      // Pizza 2: Saldo (Remanejamento vs Liberado)
+      criarGraficoPizza("pieSaldo", [
+        { rotulo: "Preso remanejamento", valor: remanVol, cor: "#ef4444" },
+        { rotulo: "Liberado p/ separar", valor: libVol, cor: "#0284c7" }
+      ], `Saldo pendente: ${fmt(pendVol)} volumes`);
+
+      // Agrupar por Transportadora
+      const mapT = {};
+      filtrados.forEach(o => {
+        if (!mapT[o.transportadora]) {
+          mapT[o.transportadora] = {
+            nome: o.transportadora, ov: 0, vol: 0,
+            sepOv: 0, sepVol: 0, faltaOv: 0, faltaVol: 0,
+            remanVol: 0, l021: 0, la21: 0
+          };
+        }
+        const t = mapT[o.transportadora];
+        t.ov++;
+        t.vol += o.volumes;
+        if (o.separado === "SIM") {
+          t.sepOv++;
+          t.sepVol += o.volumes;
+        } else {
+          t.faltaOv++;
+          t.faltaVol += o.volumes;
+          if (isPresoRemanejamento(o)) t.remanVol += o.volumes;
+        }
+        if (o.canal === "L021") t.l021++;
+        if (o.canal === "LA21") t.la21++;
+      });
+
+      const listaTransp = Object.values(mapT).sort((a, b) => b.vol - a.vol);
+
+      // Pizza 3: Volumes por Transportadora (Top 5 + Outras)
+      const top5T = listaTransp.slice(0, 5).map(t => ({ rotulo: t.nome, valor: t.vol }));
+      const restoT = listaTransp.slice(5).reduce((s, t) => s + t.vol, 0);
+      if (restoT > 0) top5T.push({ rotulo: "Outras", valor: restoT });
+      criarGraficoPizza("pieTransportadora", top5T, `${listaTransp.length} transportadoras`);
+
+      // Pizza 4: Volumes por Canal
+      const canais = [...new Set(filtrados.map(o => o.canal))].sort();
+      const fatiasCanal = canais.map((c, idx) => ({
+        rotulo: `Canal ${c}`,
+        valor: filtrados.filter(o => o.canal === c).reduce((s, o) => s + o.volumes, 0),
+        cor: PALETTE[idx % PALETTE.length]
+      }));
+      criarGraficoPizza("pieCanal", fatiasCanal, `${canais.length} canais ativos`);
+
+      // Tabela Resumo Transportadoras (Visão Geral)
+      let rOv = 0, rVol = 0, rSep = 0, rFal = 0, rRem = 0;
+      document.getElementById("tbResumoTransp").innerHTML = listaTransp.map(t => {
+        rOv += t.ov; rVol += t.vol; rSep += t.sepVol; rFal += t.faltaVol; rRem += t.remanVol;
+        const pct = t.vol > 0 ? (t.sepVol / t.vol) * 100 : 0;
+        const cls = pct >= 75 ? "p-ok" : (pct >= 40 ? "p-warn" : "p-bad");
+        const fora = !TRANSPORTADORAS_HOMOLOGADAS.includes(t.nome);
+        return `
+          <tr>
+            <td><strong>${t.nome}</strong> ${fora ? `<span class="pill p-warn">Fora da lista</span>` : ""}</td>
+            <td class="num">${t.ov}</td>
+            <td class="num">${fmt(t.vol)}</td>
+            <td class="num">${fmt(t.sepVol)}</td>
+            <td class="num">${fmt(t.faltaVol)}</td>
+            <td class="num" style="color:${t.remanVol > 0 ? "var(--danger)" : "var(--text-muted)"};">${fmt(t.remanVol)}</td>
+            <td class="num"><span class="pill ${cls}">${pct.toFixed(1)}%</span></td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td class="num">${rOv}</td>
+          <td class="num">${fmt(rVol)}</td>
+          <td class="num">${fmt(rSep)}</td>
+          <td class="num">${fmt(rFal)}</td>
+          <td class="num">${fmt(rRem)}</td>
+          <td class="num">${rVol > 0 ? ((rSep / rVol) * 100).toFixed(1) : 0}%</td>
+        </tr>
+      `;
+
+      const foraLista = listaTransp.filter(t => !TRANSPORTADORAS_HOMOLOGADAS.includes(t.nome));
+      const avisoEl = document.getElementById("alertaForaLista");
+      if (foraLista.length > 0) {
+        avisoEl.style.display = "block";
+        avisoEl.innerHTML = `<strong>Atenção:</strong> Há transportadora fora da lista padrão (${foraLista.map(x => `${x.nome} — ${fmt(x.vol)} vol`).join("; ")}).`;
+      } else {
+        avisoEl.style.display = "none";
+      }
+
+      // Tabela Completa Transportadoras (Aba 2)
+      const transpFiltradasBusca = listaTransp.filter(t => t.nome.includes(buscaT));
+      let cOv = 0, cVol = 0, cSepOv = 0, cSepVol = 0, cFalOv = 0, cFalVol = 0, cRem = 0, cL021 = 0, cLA21 = 0;
+      document.getElementById("tbCompletaTransp").innerHTML = transpFiltradasBusca.map(t => {
+        cOv += t.ov; cVol += t.vol; cSepOv += t.sepOv; cSepVol += t.sepVol;
+        cFalOv += t.faltaOv; cFalVol += t.faltaVol; cRem += t.remanVol; cL021 += t.l021; cLA21 += t.la21;
+        const pct = t.vol > 0 ? (t.sepVol / t.vol) * 100 : 0;
+        const cls = pct >= 75 ? "p-ok" : (pct >= 40 ? "p-warn" : "p-bad");
+        return `
+          <tr>
+            <td><strong>${t.nome}</strong></td>
+            <td class="num">${t.ov}</td>
+            <td class="num">${fmt(t.vol)}</td>
+            <td class="num">${t.sepOv}</td>
+            <td class="num">${fmt(t.sepVol)}</td>
+            <td class="num">${t.faltaOv}</td>
+            <td class="num"><strong>${fmt(t.faltaVol)}</strong></td>
+            <td class="num" style="color:${t.remanVol > 0 ? "var(--danger)" : "var(--text-muted)"};">${fmt(t.remanVol)}</td>
+            <td class="num">${t.l021}</td>
+            <td class="num">${t.la21}</td>
+            <td class="num"><span class="pill ${cls}">${pct.toFixed(1)}%</span></td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr class="total-row">
+          <td>TOTAL GERAL</td>
+          <td class="num">${cOv}</td>
+          <td class="num">${fmt(cVol)}</td>
+          <td class="num">${cSepOv}</td>
+          <td class="num">${fmt(cSepVol)}</td>
+          <td class="num">${cFalOv}</td>
+          <td class="num">${fmt(cFalVol)}</td>
+          <td class="num">${fmt(cRem)}</td>
+          <td class="num">${cL021}</td>
+          <td class="num">${cLA21}</td>
+          <td class="num">${cVol > 0 ? ((cSepVol / cVol) * 100).toFixed(1) : 0}%</td>
+        </tr>
+      `;
+
+      // Galpões e Mão de Obra (sobre base de canais do conjunto filtrado)
+      const todosCanais = [...new Set(dadosOperacao.map(o => o.canal))].sort();
+      const saldosPorCanal = {};
+      let gVol = 0, gSep = 0, gFal = 0, gLib = 0, gRem = 0;
+
+      document.getElementById("tbGalpoes").innerHTML = todosCanais.map(c => {
+        const sub = filtrados.filter(o => o.canal === c);
+        const vol = sub.reduce((s, o) => s + o.volumes, 0);
+        const sep = sub.filter(o => o.separado === "SIM").reduce((s, o) => s + o.volumes, 0);
+        const falList = sub.filter(o => o.separado !== "SIM");
+        const fal = falList.reduce((s, o) => s + o.volumes, 0);
+        const rem = falList.filter(isPresoRemanejamento).reduce((s, o) => s + o.volumes, 0);
+        const lib = fal - rem;
+
+        saldosPorCanal[c] = fal;
+        gVol += vol; gSep += sep; gFal += fal; gLib += lib; gRem += rem;
+        const pctP = fal > 0 ? (rem / fal) * 100 : 0;
+
+        return `
+          <tr>
+            <td><strong>${c}</strong></td>
+            <td class="num">${fmt(vol)}</td>
+            <td class="num">${fmt(sep)}</td>
+            <td class="num"><strong>${fmt(fal)}</strong></td>
+            <td class="num" style="color:var(--brand-accent);">${fmt(lib)}</td>
+            <td class="num" style="color:var(--danger);">${fmt(rem)}</td>
+            <td class="num"><span class="pill ${pctP > 50 ? "p-bad" : "p-warn"}">${pctP.toFixed(1)}%</span></td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td class="num">${fmt(gVol)}</td>
+          <td class="num">${fmt(gSep)}</td>
+          <td class="num">${fmt(gFal)}</td>
+          <td class="num">${fmt(gLib)}</td>
+          <td class="num">${fmt(gRem)}</td>
+          <td class="num">${gFal > 0 ? ((gRem / gFal) * 100).toFixed(1) : 0}%</td>
+        </tr>
+      `;
+
+      renderMaoObra(todosCanais, saldosPorCanal);
+      renderOndas(filtrados);
+    }
+
+    function alterarMaoObra(canal, campo, valor) {
+      if (!maoObraCfg[canal]) maoObraCfg[canal] = { prod: 40, colab: 2 };
+      maoObraCfg[canal][campo] = Math.max(0, Number(valor) || 0);
+      localStorage.setItem("leveros_tco_mo", JSON.stringify(maoObraCfg));
+      refreshPanel();
+    }
+
+    function renderMaoObra(canais, saldosPorCanal) {
+      let tSaldo = 0, tProd = 0, tColab = 0, tCap = 0, maxHoras = 0;
+
+      const linhas = canais.map(c => {
+        if (!maoObraCfg[c]) maoObraCfg[c] = { prod: 40, colab: 2 };
+        const saldo = saldosPorCanal[c] || 0;
+        const prod = maoObraCfg[c].prod;
+        const colab = maoObraCfg[c].colab;
+        const cap = prod * colab;
+        const horas = cap > 0 ? saldo / cap : 0;
+
+        tSaldo += saldo;
+        tProd += prod;
+        tColab += colab;
+        tCap += cap;
+        if (horas > maxHoras) maxHoras = horas;
+
+        return { c, saldo, prod, colab, cap, tempo: cap > 0 ? fmtTempo(horas) : "—" };
+      });
+
+      const tempoParalelo = tCap > 0 ? fmtTempo(maxHoras) : "—";
+
+      document.getElementById("tbResumoMaoObra").innerHTML = linhas.map(l => `
+        <tr>
+          <td><strong>${l.c}</strong></td>
+          <td class="num">${fmt(l.saldo)}</td>
+          <td class="num"><input class="num-input" type="number" min="1" value="${l.prod}" onchange="alterarMaoObra('${l.c}','prod',this.value)" /></td>
+          <td class="num"><input class="num-input" type="number" min="0" value="${l.colab}" onchange="alterarMaoObra('${l.c}','colab',this.value)" /></td>
+          <td class="num" style="font-weight:700; color:var(--brand-accent);">${l.tempo}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td>PARALELO</td>
+          <td class="num">${fmt(tSaldo)}</td>
+          <td class="num">${tProd}</td>
+          <td class="num">${tColab}</td>
+          <td class="num">${tempoParalelo}</td>
+        </tr>
+      `;
+
+      document.getElementById("tbCompletaMaoObra").innerHTML = linhas.map(l => `
+        <tr>
+          <td><strong>${l.c}</strong></td>
+          <td class="num">${fmt(l.saldo)}</td>
+          <td class="num"><input class="num-input" type="number" min="1" value="${l.prod}" onchange="alterarMaoObra('${l.c}','prod',this.value)" /></td>
+          <td class="num"><input class="num-input" type="number" min="0" value="${l.colab}" onchange="alterarMaoObra('${l.c}','colab',this.value)" /></td>
+          <td class="num">${fmt(l.cap)} vol/h</td>
+          <td class="num" style="font-weight:700; color:var(--brand-accent);">${l.tempo}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td>OPERAÇÃO PARALELA</td>
+          <td class="num">${fmt(tSaldo)}</td>
+          <td class="num">${tProd}</td>
+          <td class="num">${tColab}</td>
+          <td class="num">${fmt(tCap)} vol/h</td>
+          <td class="num">${tempoParalelo}</td>
+        </tr>
+      `;
+    }
+
+    function renderOndas(baseOverride) {
+      const canalF = document.getElementById("selCanal").value;
+      const transpF = document.getElementById("selTransportadora").value;
+      const sitF = document.getElementById("selSituacao").value;
+      const termo = (document.getElementById("buscaOnda")?.value || "").toUpperCase();
+
+      let lista = baseOverride || dadosOperacao.filter(o => {
+        if (canalF !== "TODOS" && o.canal !== canalF) return false;
+        if (transpF !== "TODAS" && o.transportadora !== transpF) return false;
+        const sit = situacaoItem(o);
+        if (sitF === "PENDENTE" && sit === "SEPARADO") return false;
+        if (sitF === "REMANEJAMENTO" && sit !== "REMANEJAMENTO") return false;
+        if (sitF === "LIBERADO" && sit !== "LIBERADO") return false;
+        if (sitF === "SEPARADO" && sit !== "SEPARADO") return false;
+        return true;
+      });
+
+      if (termo) {
+        lista = lista.filter(o =>
+          String(o.onda).toUpperCase().includes(termo) ||
+          String(o.pedido).toUpperCase().includes(termo) ||
+          String(o.nf).toUpperCase().includes(termo) ||
+          o.transportadora.includes(termo) ||
+          o.destinatario.toUpperCase().includes(termo)
+        );
+      }
+
+      const visiveis = lista.slice(0, 150);
+      document.getElementById("tbOndas").innerHTML = visiveis.map(o => {
+        const sit = situacaoItem(o);
+        const pill = sit === "SEPARADO"
+          ? `<span class="pill p-ok">SEPARADO</span>`
+          : (sit === "REMANEJAMENTO"
+              ? `<span class="pill p-bad">REMANEJAMENTO</span>`
+              : `<span class="pill p-info">LIBERADO</span>`);
+
+        return `
+          <tr>
+            <td><strong>${o.onda}</strong></td>
+            <td>${pill}</td>
+            <td>${o.status}</td>
+            <td>${o.separado}</td>
+            <td style="color:${o.reabastecimento === "SIM" ? "var(--danger)" : "var(--text-muted)"}; font-weight:700;">${o.reabastecimento}</td>
+            <td>${o.canal}</td>
+            <td>${o.transportadora}</td>
+            <td>${o.pedido}</td>
+            <td>${o.nf}</td>
+            <td>${o.destinatario}</td>
+            <td class="num"><strong>${o.volumes}</strong></td>
+            <td class="num">${o.peso.toFixed(1)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("contadorOndas").textContent =
+        `Exibindo ${visiveis.length} de ${lista.length} registros.`;
+    }
+  </script>
+</body>
+</html>
