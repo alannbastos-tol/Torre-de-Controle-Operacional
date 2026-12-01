@@ -11,18 +11,16 @@
     body { background: #070d19; color: #f8fafc; padding: 20px; font-size: 13px; line-height: 1.45; }
     .wrap { max-width: 1420px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
-    /* Cabeçalho */
     .topbar {
       background: #0f182a; border: 1px solid #233352; border-radius: 12px;
       padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo-verde {
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #ffffff; font-weight: 900; font-size: 0.95rem; letter-spacing: 0.08em;
-      padding: 9px 14px; border-radius: 9px; text-transform: uppercase;
+      background: #10b981; color: #062117; font-weight: 900; font-size: 0.95rem;
+      letter-spacing: 0.08em; padding: 9px 14px; border-radius: 9px; text-transform: uppercase;
     }
-    .titulo-area h1 { font-size: 1.22rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .titulo-area h1 { font-size: 1.2rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .tag-analise {
       background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
       font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 2px 9px; border-radius: 999px;
@@ -34,37 +32,26 @@
       background: #10b981; color: #062117; border: none; border-radius: 8px;
       padding: 8px 14px; font-weight: 800; font-size: 0.78rem; cursor: pointer;
     }
-    .btn-verde:hover { background: #34d399; }
     .btn-cinza {
       background: #16223b; color: #cbd5e1; border: 1px solid #2b3f66;
       border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 0.78rem; cursor: pointer;
     }
 
-    /* Filtros */
     .barra-filtros {
       background: #0f182a; border: 1px solid #233352; border-radius: 10px;
       padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .abas { display: flex; gap: 6px; flex-wrap: wrap; }
-    .aba-btn {
-      background: #16223b; color: #94a3b8; border: 1px solid #233352;
-      border-radius: 7px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
-    .aba-btn.ativa { background: #10b981; color: #062117; border-color: #10b981; }
-
     select, input[type="text"] {
       background: #070d19; color: #f8fafc; border: 1px solid #2b3f66;
       border-radius: 7px; padding: 6px 10px; font-size: 0.78rem;
     }
 
-    /* KPIs */
     .kpis { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
     .kpi { background: #0f182a; border: 1px solid #233352; border-radius: 10px; padding: 12px 14px; }
     .kpi-titulo { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; color: #94a3b8; }
-    .kpi-valor { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-valor { font-size: 1.28rem; font-weight: 800; color: #fff; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
     .kpi-det { font-size: 0.7rem; color: #64748b; }
 
-    /* Cards & Cortes */
     .card { background: #0f182a; border: 1px solid #233352; border-radius: 12px; padding: 15px 16px; }
     .card-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
     .card-tit { font-size: 0.86rem; font-weight: 800; color: #fff; }
@@ -80,30 +67,27 @@
     .corte-total { background: rgba(16, 185, 129, 0.1); border-color: #10b981; }
     .corte-total-num { font-size: 1.15rem; font-weight: 900; color: #34d399; text-align: right; padding-top: 4px; }
 
-    /* Gráficos Variados */
+    /* 4 Gráficos em HTML puro (barras horizontais, colunas e barras empilhadas) */
     .graficos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .grafico-area { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-    .legenda { width: 100%; display: flex; flex-direction: column; gap: 5px; border-top: 1px solid #1e2d4a; padding-top: 8px; }
-    .leg-linha { display: flex; justify-content: space-between; font-size: 0.72rem; gap: 6px; }
-    .cor-box { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 6px; flex-shrink: 0; }
+    .lista-barras { display: flex; flex-direction: column; gap: 9px; }
+    .linha-barra-topo { display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 3px; gap: 6px; }
+    .linha-barra-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e2e8f0; }
+    .trilho { width: 100%; height: 12px; background: #070d19; border-radius: 999px; overflow: hidden; border: 1px solid #1e2d4a; }
+    .barra-cor { height: 100%; border-radius: 999px; }
 
-    .barra-h-lista { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    .barra-h-topo { display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 3px; gap: 6px; }
-    .barra-h-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
-    .barra-h-trilho { width: 100%; height: 10px; background: #070d19; border-radius: 999px; overflow: hidden; }
-    .barra-h-enchimento { height: 100%; border-radius: 999px; }
+    .barra-empilhada { width: 100%; height: 22px; background: #070d19; border-radius: 999px; overflow: hidden; display: flex; border: 1px solid #1e2d4a; margin: 8px 0 12px; }
+    .fatia-h { height: 100%; }
 
-    .colunas-v {
-      width: 100%; height: 145px; display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 6px; padding-top: 12px; border-bottom: 1px solid #233352;
+    .colunas-box {
+      height: 130px; display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 6px; padding-top: 10px; border-bottom: 1px solid #233352; margin-bottom: 8px;
     }
-    .coluna-v-item { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
-    .coluna-v-val { font-size: 0.68rem; font-weight: 800; color: #fff; }
-    .coluna-v-barra { width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; min-height: 4px; }
-    .coluna-v-rot { font-size: 0.66rem; color: #94a3b8; font-weight: 700; margin-top: 3px; }
+    .col-item { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; }
+    .col-val { font-size: 0.68rem; font-weight: 800; color: #fff; }
+    .col-barra { width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; min-height: 4px; }
+    .col-lbl { font-size: 0.65rem; color: #94a3b8; font-weight: 700; }
 
-    /* Tabelas */
-    .grade-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 12px; }
+    .grade-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
     .tab-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
     th { text-align: left; padding: 8px 9px; background: #16223b; color: #94a3b8; font-size: 0.68rem; text-transform: uppercase; border-bottom: 1px solid #233352; white-space: nowrap; }
@@ -111,8 +95,6 @@
     tr.total td { background: rgba(16, 185, 129, 0.1); font-weight: 800; color: #fff; border-top: 2px solid #334973; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
     .mo-inp { width: 58px; background: #070d19; border: 1px solid #334973; color: #fff; border-radius: 5px; padding: 3px 5px; font-size: 0.76rem; font-weight: 700; text-align: right; }
-
-    .escondido { display: none; }
 
     @media (max-width: 1200px) {
       .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -138,168 +120,113 @@
       <div class="acoes">
         <input type="file" id="arqWms" accept=".xlsx,.xls,.csv" style="display:none;" />
         <button class="btn-verde" onclick="document.getElementById('arqWms').click()">Carregar Planilha WMS</button>
-        <button class="btn-cinza" onclick="limparTudo()">Resetar</button>
+        <button class="btn-cinza" onclick="resetarPainel()">Resetar</button>
       </div>
     </header>
 
     <div class="barra-filtros">
-      <div class="abas">
-        <button class="aba-btn ativa" id="btn-visao" onclick="trocarAba('visao')">Visão Geral</button>
-        <button class="aba-btn" id="btn-transp" onclick="trocarAba('transp')">Transportadoras</button>
-        <button class="aba-btn" id="btn-ondas" onclick="trocarAba('ondas')">Ondas</button>
-      </div>
+      <div class="subtexto" style="margin:0;">Painel Operacional • Expedição, Cortes e Capacidade</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <select id="filtroCanal" onchange="atualizarPainel()">
+        <select id="filtroCanal" onchange="renderTudo()">
           <option value="TODOS">Todos os Canais</option>
         </select>
-        <select id="filtroTransp" onchange="atualizarPainel()">
+        <select id="filtroTransp" onchange="renderTudo()">
           <option value="TODAS">Todas as Transportadoras</option>
         </select>
       </div>
     </div>
 
-    <section class="kpis" id="areaKpis"></section>
+    <section class="kpis" id="kpisBox"></section>
 
     <section class="card">
       <div class="card-topo">
         <div class="card-tit">Cortes de Faturamento e Contingência (Volumes)</div>
-        <div class="card-sub">Digite os volumes de cada corte e da contingência</div>
+        <div class="card-sub">Informe os volumes dos 4 cortes e da contingência</div>
       </div>
-      <div class="cortes-grid" id="areaCortes"></div>
+      <div class="cortes-grid" id="cortesBox"></div>
     </section>
 
-    <div id="aba-visao">
-      <section class="graficos-grid">
-        <div class="card">
-          <div class="card-topo"><div class="card-tit">Separação (Rosca)</div><div class="card-sub">Separado vs. Falta</div></div>
-          <div class="grafico-area" id="grafRosca"></div>
-        </div>
-        <div class="card">
-          <div class="card-topo"><div class="card-tit">Transportadoras (Barras)</div><div class="card-sub">Top 5 Volumes</div></div>
-          <div class="grafico-area" id="grafBarras"></div>
-        </div>
-        <div class="card">
-          <div class="card-topo"><div class="card-tit">Cortes + Conting. (Colunas)</div><div class="card-sub">Volumes por corte</div></div>
-          <div class="grafico-area" id="grafColunas"></div>
-        </div>
-        <div class="card">
-          <div class="card-topo"><div class="card-tit">Canais (Pizza)</div><div class="card-sub">L021 / LA21</div></div>
-          <div class="grafico-area" id="grafPizza"></div>
-        </div>
-      </section>
-
-      <section class="grade-2">
-        <div class="card">
-          <div class="card-topo"><div class="card-tit">Resumo por Transportadora</div><div class="card-sub">OVs e Volumes</div></div>
-          <div class="tab-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Transportadora</th>
-                  <th class="num">OV</th>
-                  <th class="num">Total</th>
-                  <th class="num">Separado</th>
-                  <th class="num">Falta</th>
-                  <th class="num">Reman.</th>
-                </tr>
-              </thead>
-              <tbody id="tbTranspResumo"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-topo"><div class="card-tit">Tempo para Finalizar a Operação</div><div class="card-sub">Produtividade e equipe</div></div>
-          <div class="tab-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Canal</th>
-                  <th class="num">Falta</th>
-                  <th class="num">Vol/h</th>
-                  <th class="num">Colab.</th>
-                  <th class="num">Tempo</th>
-                </tr>
-              </thead>
-              <tbody id="tbTempoResumo"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div id="aba-transp" class="escondido">
+    <section class="graficos-grid">
+      <!-- 1. Barra Proporcional / Progresso: Separação -->
       <div class="card">
-        <div class="card-topo">
-          <div class="card-tit">Detalhamento por Transportadora</div>
-          <input type="text" id="pesqTransp" placeholder="Filtrar transportadora..." onkeyup="atualizarPainel()" />
-        </div>
+        <div class="card-topo"><div class="card-tit">Separação de Volumes</div><div class="card-sub">Progresso</div></div>
+        <div id="gSeparacao"></div>
+      </div>
+
+      <!-- 2. Barras Horizontais: Transportadoras -->
+      <div class="card">
+        <div class="card-topo"><div class="card-tit">Transportadoras</div><div class="card-sub">Barras Horizontais</div></div>
+        <div id="gTransportadoras"></div>
+      </div>
+
+      <!-- 3. Colunas Verticais: 4 Cortes + Contingência -->
+      <div class="card">
+        <div class="card-topo"><div class="card-tit">Cortes + Contingência</div><div class="card-sub">Colunas Verticais</div></div>
+        <div id="gCortes"></div>
+      </div>
+
+      <!-- 4. Barras Comparativas: Canais -->
+      <div class="card">
+        <div class="card-topo"><div class="card-tit">Volumes por Canal</div><div class="card-sub">Comparativo</div></div>
+        <div id="gCanais"></div>
+      </div>
+    </section>
+
+    <section class="grade-2">
+      <div class="card">
+        <div class="card-topo"><div class="card-tit">Resumo por Transportadora</div><div class="card-sub">OVs e Volumes</div></div>
         <div class="tab-scroll">
           <table>
             <thead>
               <tr>
                 <th>Transportadora</th>
                 <th class="num">OV</th>
-                <th class="num">Vol. Total</th>
-                <th class="num">Sep. (OV)</th>
-                <th class="num">Sep. (Vol)</th>
-                <th class="num">Falta (OV)</th>
-                <th class="num">Falta (Vol)</th>
-                <th class="num">Reman. (Vol)</th>
-                <th class="num">L021</th>
-                <th class="num">LA21</th>
+                <th class="num">Total</th>
+                <th class="num">Separado</th>
+                <th class="num">Falta</th>
+                <th class="num">Reman.</th>
               </tr>
             </thead>
-            <tbody id="tbTranspDetalhe"></tbody>
+            <tbody id="tbTransp"></tbody>
           </table>
         </div>
       </div>
-    </div>
 
-    <div id="aba-ondas" class="escondido">
       <div class="card">
-        <div class="card-topo">
-          <div class="card-tit">Gerenciador de Expedição</div>
-          <input type="text" id="pesqOnda" placeholder="Buscar onda, pedido, NF, cliente..." onkeyup="renderOndas()" />
-        </div>
-        <div class="tab-scroll" style="max-height:420px; overflow-y:auto;">
+        <div class="card-topo"><div class="card-tit">Tempo para Finalizar a Operação</div><div class="card-sub">Ajuste vol/h e colab.</div></div>
+        <div class="tab-scroll">
           <table>
             <thead>
               <tr>
-                <th>Onda</th>
-                <th>Status</th>
-                <th>Separado</th>
-                <th>Reabast.</th>
                 <th>Canal</th>
-                <th>Transportadora</th>
-                <th>Pedido</th>
-                <th>NF</th>
-                <th>Destinatário</th>
-                <th class="num">Volumes</th>
+                <th class="num">Falta</th>
+                <th class="num">Vol/h</th>
+                <th class="num">Colab.</th>
+                <th class="num">Tempo</th>
               </tr>
             </thead>
-            <tbody id="tbOndas"></tbody>
+            <tbody id="tbTempo"></tbody>
           </table>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
-    const CORES = ["#10b981", "#0284c7", "#f97316", "#8b5cf6", "#eab308", "#06b6d4", "#ec4899"];
-    const CORTES = [
-      { id: "c1", nome: "1º Corte", cor: "#0284c7" },
-      { id: "c2", nome: "2º Corte", cor: "#10b981" },
-      { id: "c3", nome: "3º Corte", cor: "#8b5cf6" },
-      { id: "c4", nome: "4º Corte", cor: "#06b6d4" },
-      { id: "cont", nome: "Contingência", cor: "#f97316" }
+    const CORES = ["#10b981", "#0284c7", "#f97316", "#8b5cf6", "#eab308", "#06b6d4"];
+    const CORTES_LISTA = [
+      { key: "c1", label: "1º Corte", cor: "#0284c7" },
+      { key: "c2", label: "2º Corte", cor: "#10b981" },
+      { key: "c3", label: "3º Corte", cor: "#8b5cf6" },
+      { key: "c4", label: "4º Corte", cor: "#06b6d4" },
+      { key: "cont", label: "Contingência", cor: "#f97316" }
     ];
 
-    let valsCortes = { c1: 0, c2: 0, c3: 0, c4: 0, cont: 0 };
-    let cfgEquipe = { L021: { prod: 50, colab: 8 }, LA21: { prod: 35, colab: 3 } };
+    let cortesVals = { c1: 0, c2: 0, c3: 0, c4: 0, cont: 0 };
+    let equipeCfg = { L021: { prod: 50, colab: 8 }, LA21: { prod: 35, colab: 3 } };
 
-    function gerarBasePadrao() {
-      const linhas = [
+    function baseInicial() {
+      const grupos = [
         { t: "RODONAVES AGRO", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 105, vol: 340 },
         { t: "RODONAVES AGRO", c: "LA21", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 18, vol: 64 },
         { t: "RODONAVES AGRO", c: "L021", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 24, vol: 110 },
@@ -332,292 +259,255 @@
         { t: "BRASPRESS TRANSPORTES URGENTES LTDA", c: "L021", sep: "SIM", st: "EM EXECUÇÃO", reb: "NÃO", ov: 1, vol: 2 },
         { t: "REFRIGELO CLIMATIZACAO DE AMBIENTES S.A.", c: "LA21", sep: "NÃO", st: "LIBERADA", reb: "NÃO", ov: 1, vol: 36 }
       ];
-      const saida = [];
-      let id = 1180000;
-      linhas.forEach(item => {
-        if (!item.ov) return;
-        const base = Math.floor(item.vol / item.ov);
-        let rem = item.vol % item.ov;
-        for (let i = 0; i < item.ov; i++) {
-          const v = base + (rem > 0 ? 1 : 0);
-          if (rem > 0) rem--;
-          id++;
-          saida.push({
-            onda: id, status: item.st, reab: item.reb, sep: item.sep,
-            pedido: "19241" + id, nf: id + 300, transp: item.t,
-            cliente: "CLIENTE LEVEROS #" + (i + 1), volumes: v, canal: item.c
-          });
+      const out = [];
+      let n = 1180000;
+      grupos.forEach(g => {
+        if (!g.ov) return;
+        const q = Math.floor(g.vol / g.ov);
+        let r = g.vol % g.ov;
+        for (let i = 0; i < g.ov; i++) {
+          const v = q + (r > 0 ? 1 : 0);
+          if (r > 0) r--;
+          n++;
+          out.push({ transp: g.t, canal: g.c, sep: g.sep, status: g.st, reab: g.reb, volumes: v });
         }
       });
-      return saida;
+      return out;
     }
 
-    let dados = gerarBasePadrao();
+    let itens = baseInicial();
 
-    function fmt(n) { return Number(n || 0).toLocaleString("pt-BR"); }
+    function fmt(v) { return Number(v || 0).toLocaleString("pt-BR"); }
 
-    function fmtHoras(h) {
-      if (!isFinite(h) || h <= 0) return "00:00:00";
-      const s = Math.round(h * 3600);
-      return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    function fmtDuracao(horas) {
+      if (!isFinite(horas) || horas <= 0) return "00:00:00";
+      const seg = Math.round(horas * 3600);
+      const h = String(Math.floor(seg / 3600)).padStart(2, "0");
+      const m = String(Math.floor((seg % 3600) / 60)).padStart(2, "0");
+      const s = String(seg % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
     }
 
-    function trocarAba(aba) {
-      ["visao", "transp", "ondas"].forEach(nome => {
-        document.getElementById("aba-" + nome).classList.toggle("escondido", nome !== aba);
-        document.getElementById("btn-" + nome).classList.toggle("ativa", nome === aba);
-      });
-    }
-
-    function limparTudo() {
-      try { localStorage.clear(); } catch (e) {}
-      valsCortes = { c1: 0, c2: 0, c3: 0, c4: 0, cont: 0 };
-      cfgEquipe = { L021: { prod: 50, colab: 8 }, LA21: { prod: 35, colab: 3 } };
-      dados = gerarBasePadrao();
-      document.getElementById("subInfo").textContent = "Base inicial carregada • 550 OVs • 1.880 volumes";
-      montarCamposCortes();
-      preencherFiltros();
-      atualizarPainel();
-    }
-
-    function montarCamposCortes() {
-      const box = document.getElementById("areaCortes");
-      const html = CORTES.map(c => `
+    function montarCortes() {
+      const box = document.getElementById("cortesBox");
+      const soma = CORTES_LISTA.reduce((s, c) => s + (Number(cortesVals[c.key]) || 0), 0);
+      box.innerHTML = CORTES_LISTA.map(c => `
         <div class="corte-item">
-          <label style="color:${c.cor};">${c.nome}</label>
-          <input type="number" min="0" value="${valsCortes[c.id] || 0}" oninput="salvarCorte('${c.id}', this.value)" />
+          <label style="color:${c.cor};">${c.label}</label>
+          <input type="number" min="0" value="${cortesVals[c.key] || 0}" oninput="mudarCorte('${c.key}', this.value)" />
         </div>
-      `).join("");
-      const soma = CORTES.reduce((acc, c) => acc + (Number(valsCortes[c.id]) || 0), 0);
-      box.innerHTML = html + `
+      `).join("") + `
         <div class="corte-item corte-total">
           <label style="color:#34d399;">Total Cortes + Conting.</label>
-          <div class="corte-total-num" id="somaCortesTxt">${fmt(soma)} vol</div>
+          <div class="corte-total-num" id="totalCortesNum">${fmt(soma)} vol</div>
         </div>
       `;
     }
 
-    function salvarCorte(id, val) {
-      valsCortes[id] = Math.max(0, Math.floor(Number(val) || 0));
-      try { localStorage.setItem("lev_cortes", JSON.stringify(valsCortes)); } catch (e) {}
-      const soma = CORTES.reduce((acc, c) => acc + (Number(valsCortes[c.id]) || 0), 0);
-      const el = document.getElementById("somaCortesTxt");
+    function mudarCorte(key, val) {
+      cortesVals[key] = Math.max(0, Math.floor(Number(val) || 0));
+      const soma = CORTES_LISTA.reduce((s, c) => s + (Number(cortesVals[c.key]) || 0), 0);
+      const el = document.getElementById("totalCortesNum");
       if (el) el.textContent = `${fmt(soma)} vol`;
-      desenharColunasCortes();
-      atualizarKpisCortes(soma);
+      renderTudo();
     }
 
-    function atualizarKpisCortes(soma) {
-      const kpiCorte = document.getElementById("kpiCortesVal");
-      if (kpiCorte) kpiCorte.textContent = fmt(soma);
-    }
-
-    function preencherFiltros() {
-      const canais = [...new Set(dados.map(d => d.canal))].sort();
-      const transps = [...new Set(dados.map(d => d.transp))].sort();
+    function carregarCombos() {
+      const canais = [...new Set(itens.map(x => x.canal))].sort();
+      const transps = [...new Set(itens.map(x => x.transp))].sort();
       document.getElementById("filtroCanal").innerHTML =
         `<option value="TODOS">Todos os Canais</option>` + canais.map(c => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("filtroTransp").innerHTML =
         `<option value="TODAS">Todas as Transportadoras</option>` + transps.map(t => `<option value="${t}">${t}</option>`).join("");
     }
 
-    function isReman(item) {
-      return item.sep !== "SIM" && ((item.status === "GERADA" && item.reab === "SIM") || item.status === "GERADA COM CORTE");
+    function resetarPainel() {
+      cortesVals = { c1: 0, c2: 0, c3: 0, c4: 0, cont: 0 };
+      equipeCfg = { L021: { prod: 50, colab: 8 }, LA21: { prod: 35, colab: 3 } };
+      itens = baseInicial();
+      document.getElementById("subInfo").textContent = "Base inicial carregada • 550 OVs • 1.880 volumes";
+      montarCortes();
+      carregarCombos();
+      renderTudo();
     }
 
-    function svgCircular(fatias, furo) {
-      const total = fatias.reduce((s, f) => s + f.valor, 0);
-      if (!total) return `<div style="padding:28px 0;color:#64748b;">Sem dados</div>`;
-      const cx = 60, cy = 60, r = 50;
-      let ang = -Math.PI / 2;
-      const paths = fatias.filter(f => f.valor > 0).map((f, i) => {
-        const frac = f.valor / total;
-        const fim = ang + frac * Math.PI * 2;
-        const x1 = cx + r * Math.cos(ang), y1 = cy + r * Math.sin(ang);
-        const x2 = cx + r * Math.cos(fim), y2 = cy + r * Math.sin(fim);
-        const arc = frac > 0.5 ? 1 : 0;
-        const cor = f.cor || CORES[i % CORES.length];
-        const d = frac >= 0.999
-          ? `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`
-          : `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${arc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
-        ang = fim;
-        return `<path d="${d}" fill="${cor}" stroke="#0f182a" stroke-width="2"></path>`;
-      }).join("");
-
-      const miolo = furo
-        ? `<circle cx="${cx}" cy="${cy}" r="28" fill="#0f182a"></circle><text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${Math.round((fatias[0].valor / total) * 100)}%</text>`
-        : "";
-
-      const leg = fatias.map((f, i) => {
-        const cor = f.cor || CORES[i % CORES.length];
-        return `<div class="leg-linha"><span><i class="cor-box" style="background:${cor};"></i>${f.rotulo}</span><strong>${fmt(f.valor)}</strong></div>`;
-      }).join("");
-
-      return `<svg width="120" height="120" viewBox="0 0 120 120">${paths}${miolo}</svg><div class="legenda">${leg}</div>`;
+    function isBloqueado(x) {
+      return x.sep !== "SIM" && ((x.status === "GERADA" && x.reab === "SIM") || x.status === "GERADA COM CORTE");
     }
 
-    function desenharColunasCortes() {
-      const maxV = Math.max(...CORTES.map(c => Number(valsCortes[c.id]) || 0), 1);
-      const totalC = CORTES.reduce((s, c) => s + (Number(valsCortes[c.id]) || 0), 0);
-      document.getElementById("grafColunas").innerHTML = `
-        <div class="colunas-v">
-          ${CORTES.map(c => {
-            const v = Number(valsCortes[c.id]) || 0;
-            const alt = totalC > 0 ? Math.max((v / maxV) * 105, v > 0 ? 8 : 2) : 2;
-            return `<div class="coluna-v-item"><div class="coluna-v-val">${fmt(v)}</div><div class="coluna-v-barra" style="height:${alt}px;background:${c.cor};"></div><div class="coluna-v-rot">${c.nome.replace("Contingência", "Conting.")}</div></div>`;
-          }).join("")}
-        </div>
-        <div class="legenda"><div class="leg-linha"><span>Soma Cortes + Contingência</span><strong>${fmt(totalC)} vol</strong></div></div>
-      `;
-    }
-
-    function atualizarPainel() {
+    function renderTudo() {
       const fCanal = document.getElementById("filtroCanal").value;
       const fTransp = document.getElementById("filtroTransp").value;
-      const pesqT = (document.getElementById("pesqTransp")?.value || "").toUpperCase();
 
-      const lista = dados.filter(d => {
-        if (fCanal !== "TODOS" && d.canal !== fCanal) return false;
-        if (fTransp !== "TODAS" && d.transp !== fTransp) return false;
-        return true;
+      const sub = itens.filter(x => (fCanal === "TODOS" || x.canal === fCanal) && (fTransp === "TODAS" || x.transp === fTransp));
+      const totVol = sub.reduce((s, x) => s + x.volumes, 0);
+      const sepItens = sub.filter(x => x.sep === "SIM");
+      const pendItens = sub.filter(x => x.sep !== "SIM");
+      const remItens = pendItens.filter(isBloqueado);
+      const libItens = pendItens.filter(x => !isBloqueado(x));
+
+      const sepVol = sepItens.reduce((s, x) => s + x.volumes, 0);
+      const pendVol = pendItens.reduce((s, x) => s + x.volumes, 0);
+      const remVol = remItens.reduce((s, x) => s + x.volumes, 0);
+      const libVol = libItens.reduce((s, x) => s + x.volumes, 0);
+      const somaCortes = CORTES_LISTA.reduce((s, c) => s + (Number(cortesVals[c.key]) || 0), 0);
+
+      const canaisAll = [...new Set(itens.map(x => x.canal))].sort();
+      let maxH = 0, capTotal = 0;
+      const faltaPorCanal = {};
+      canaisAll.forEach(c => {
+        const fVol = sub.filter(x => x.canal === c && x.sep !== "SIM").reduce((s, x) => s + x.volumes, 0);
+        faltaPorCanal[c] = fVol;
+        if (!equipeCfg[c]) equipeCfg[c] = { prod: 40, colab: 2 };
+        const cap = (equipeCfg[c].prod || 0) * (equipeCfg[c].colab || 0);
+        capTotal += cap;
+        if (cap > 0) maxH = Math.max(maxH, fVol / cap);
       });
+      const tempoFinal = capTotal > 0 ? fmtDuracao(maxH) : "—";
 
-      const totVol = lista.reduce((s, d) => s + d.volumes, 0);
-      const sepLista = lista.filter(d => d.sep === "SIM");
-      const pendLista = lista.filter(d => d.sep !== "SIM");
-      const remLista = pendLista.filter(isReman);
-      const libLista = pendLista.filter(d => !isReman(d));
-
-      const sepVol = sepLista.reduce((s, d) => s + d.volumes, 0);
-      const pendVol = pendLista.reduce((s, d) => s + d.volumes, 0);
-      const remVol = remLista.reduce((s, d) => s + d.volumes, 0);
-      const libVol = libLista.reduce((s, d) => s + d.volumes, 0);
-      const somaCortes = CORTES.reduce((s, c) => s + (Number(valsCortes[c.id]) || 0), 0);
-
-      // Tempo para finalizar operação (galpões em paralelo)
-      const canaisBase = [...new Set(dados.map(d => d.canal))].sort();
-      let maxH = 0, capTot = 0;
-      const saldosCanal = {};
-      canaisBase.forEach(c => {
-        const sVol = lista.filter(d => d.canal === c && d.sep !== "SIM").reduce((a, b) => a + b.volumes, 0);
-        saldosCanal[c] = sVol;
-        if (!cfgEquipe[c]) cfgEquipe[c] = { prod: 40, colab: 2 };
-        const cap = (cfgEquipe[c].prod || 0) * (cfgEquipe[c].colab || 0);
-        capTot += cap;
-        if (cap > 0) maxH = Math.max(maxH, sVol / cap);
-      });
-      const tempoStr = capTot > 0 ? fmtHoras(maxH) : "—";
-
-      document.getElementById("areaKpis").innerHTML = `
-        <div class="kpi"><div class="kpi-titulo">Total OVs</div><div class="kpi-valor">${fmt(lista.length)}</div><div class="kpi-det">${fmt(totVol)} volumes</div></div>
-        <div class="kpi"><div class="kpi-titulo">Separado</div><div class="kpi-valor" style="color:#10b981;">${fmt(sepVol)}</div><div class="kpi-det">${sepLista.length} OVs</div></div>
-        <div class="kpi"><div class="kpi-titulo">Falta Separar</div><div class="kpi-valor" style="color:#f59e0b;">${fmt(pendVol)}</div><div class="kpi-det">${pendLista.length} OVs</div></div>
-        <div class="kpi"><div class="kpi-titulo">Preso Remanej.</div><div class="kpi-valor" style="color:#ef4444;">${fmt(remVol)}</div><div class="kpi-det">${remLista.length} OVs</div></div>
-        <div class="kpi"><div class="kpi-titulo">Liberado</div><div class="kpi-valor" style="color:#38bdf8;">${fmt(libVol)}</div><div class="kpi-det">${libLista.length} OVs</div></div>
-        <div class="kpi"><div class="kpi-titulo">Cortes + Conting.</div><div class="kpi-valor" id="kpiCortesVal">${fmt(somaCortes)}</div><div class="kpi-det">Volumes informados</div></div>
-        <div class="kpi"><div class="kpi-titulo">Tempo Finalizar Operação</div><div class="kpi-valor" style="color:#34d399;">${tempoStr}</div><div class="kpi-det">Cap.: ${fmt(capTot)} vol/h</div></div>
+      document.getElementById("kpisBox").innerHTML = `
+        <div class="kpi"><div class="kpi-titulo">Total OVs</div><div class="kpi-valor">${fmt(sub.length)}</div><div class="kpi-det">${fmt(totVol)} volumes</div></div>
+        <div class="kpi"><div class="kpi-titulo">Separado</div><div class="kpi-valor" style="color:#10b981;">${fmt(sepVol)}</div><div class="kpi-det">${sepItens.length} OVs</div></div>
+        <div class="kpi"><div class="kpi-titulo">Falta Separar</div><div class="kpi-valor" style="color:#f59e0b;">${fmt(pendVol)}</div><div class="kpi-det">${pendItens.length} OVs</div></div>
+        <div class="kpi"><div class="kpi-titulo">Preso Remanej.</div><div class="kpi-valor" style="color:#ef4444;">${fmt(remVol)}</div><div class="kpi-det">${remItens.length} OVs</div></div>
+        <div class="kpi"><div class="kpi-titulo">Liberado</div><div class="kpi-valor" style="color:#38bdf8;">${fmt(libVol)}</div><div class="kpi-det">${libItens.length} OVs</div></div>
+        <div class="kpi"><div class="kpi-titulo">Cortes + Conting.</div><div class="kpi-valor">${fmt(somaCortes)}</div><div class="kpi-det">4 cortes + conting.</div></div>
+        <div class="kpi"><div class="kpi-titulo">Tempo Finalizar Operação</div><div class="kpi-valor" style="color:#34d399;">${tempoFinal}</div><div class="kpi-det">Cap.: ${fmt(capTotal)} vol/h</div></div>
       `;
 
-      // Rosca separação
-      document.getElementById("grafRosca").innerHTML = svgCircular([
-        { rotulo: "Separado", valor: sepVol, cor: "#10b981" },
-        { rotulo: "Falta separar", valor: pendVol, cor: "#f97316" }
-      ], true);
+      // Gráfico 1: Barra empilhada de separação
+      const pctSep = totVol > 0 ? (sepVol / totVol) * 100 : 0;
+      const pctPend = totVol > 0 ? (pendVol / totVol) * 100 : 0;
+      document.getElementById("gSeparacao").innerHTML = `
+        <div style="font-size:1.35rem;font-weight:800;color:#fff;">${pctSep.toFixed(1)}% <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">concluído</span></div>
+        <div class="barra-empilhada">
+          <div class="fatia-h" style="width:${pctSep.toFixed(1)}%;background:#10b981;"></div>
+          <div class="fatia-h" style="width:${pctPend.toFixed(1)}%;background:#f97316;"></div>
+        </div>
+        <div class="lista-barras">
+          <div class="linha-barra-topo"><span><span style="color:#10b981;">●</span> Separado</span><strong>${fmt(sepVol)} vol</strong></div>
+          <div class="linha-barra-topo"><span><span style="color:#f97316;">●</span> Falta separar</span><strong>${fmt(pendVol)} vol</strong></div>
+        </div>
+      `;
 
       // Agrupar transportadoras
-      const mapaT = {};
-      lista.forEach(d => {
-        if (!mapaT[d.transp]) mapaT[d.transp] = { nome: d.transp, ov: 0, vol: 0, sepOv: 0, sepVol: 0, faltaOv: 0, faltaVol: 0, remVol: 0, l021: 0, la21: 0 };
-        const t = mapaT[d.transp];
-        t.ov++; t.vol += d.volumes;
-        if (d.sep === "SIM") { t.sepOv++; t.sepVol += d.volumes; }
-        else { t.faltaOv++; t.faltaVol += d.volumes; if (isReman(d)) t.remVol += d.volumes; }
-        if (d.canal === "L021") t.l021++;
-        if (d.canal === "LA21") t.la21++;
+      const mapT = {};
+      sub.forEach(x => {
+        if (!mapT[x.transp]) mapT[x.transp] = { nome: x.transp, ov: 0, vol: 0, sep: 0, falta: 0, rem: 0 };
+        const t = mapT[x.transp];
+        t.ov++; t.vol += x.volumes;
+        if (x.sep === "SIM") t.sep += x.volumes;
+        else { t.falta += x.volumes; if (isBloqueado(x)) t.rem += x.volumes; }
       });
-      const transpsOrd = Object.values(mapaT).sort((a, b) => b.vol - a.vol);
+      const ordT = Object.values(mapT).sort((a, b) => b.vol - a.vol);
 
-      // Barras horizontais transportadoras
-      const top5 = transpsOrd.slice(0, 5);
-      const maxT = Math.max(...top5.map(x => x.vol), 1);
-      document.getElementById("grafBarras").innerHTML = `<div class="barra-h-lista">${top5.map((x, idx) => `
+      // Gráfico 2: Barras horizontais transportadoras
+      const top5 = ordT.slice(0, 5);
+      const maxT = Math.max(...top5.map(t => t.vol), 1);
+      document.getElementById("gTransportadoras").innerHTML = `<div class="lista-barras">${top5.map((t, i) => `
         <div>
-          <div class="barra-h-topo"><span class="barra-h-nome" title="${x.nome}">${x.nome}</span><strong>${fmt(x.vol)}</strong></div>
-          <div class="barra-h-trilho"><div class="barra-h-enchimento" style="width:${Math.max((x.vol / maxT) * 100, 6)}%;background:${CORES[idx % CORES.length]};"></div></div>
+          <div class="linha-barra-topo"><span class="linha-barra-nome" title="${t.nome}">${t.nome}</span><strong>${fmt(t.vol)}</strong></div>
+          <div class="trilho"><div class="barra-cor" style="width:${Math.max((t.vol / maxT) * 100, 5)}%;background:${CORES[i % CORES.length]};"></div></div>
         </div>
       `).join("")}</div>`;
 
-      // Colunas cortes
-      desenharColunasCortes();
+      // Gráfico 3: Colunas verticais dos 4 cortes + contingência
+      const maxC = Math.max(...CORTES_LISTA.map(c => Number(cortesVals[c.key]) || 0), 1);
+      document.getElementById("gCortes").innerHTML = `
+        <div class="colunas-box">
+          ${CORTES_LISTA.map(c => {
+            const v = Number(cortesVals[c.key]) || 0;
+            const h = somaCortes > 0 ? Math.max((v / maxC) * 95, v > 0 ? 8 : 2) : 2;
+            return `<div class="col-item"><div class="col-val">${fmt(v)}</div><div class="col-barra" style="height:${h}px;background:${c.cor};"></div><div class="col-lbl">${c.label.replace("Contingência", "Conting.")}</div></div>`;
+          }).join("")}
+        </div>
+        <div class="linha-barra-topo"><span>Total informado</span><strong>${fmt(somaCortes)} vol</strong></div>
+      `;
 
-      // Pizza canais
-      const fatiasCanal = canaisBase.map((c, idx) => ({
-        rotulo: `Canal ${c}`,
-        valor: lista.filter(d => d.canal === c).reduce((s, d) => s + d.volumes, 0),
-        cor: CORES[idx % CORES.length]
+      // Gráfico 4: Barras horizontais por canal
+      const canaisDados = canaisAll.map((c, i) => ({
+        nome: `Canal ${c}`,
+        vol: sub.filter(x => x.canal === c).reduce((s, x) => s + x.volumes, 0),
+        cor: CORES[i % CORES.length]
       }));
-      document.getElementById("grafPizza").innerHTML = svgCircular(fatiasCanal, false);
+      const maxCan = Math.max(...canaisDados.map(c => c.vol), 1);
+      document.getElementById("gCanais").innerHTML = `<div class="lista-barras">${canaisDados.map(c => `
+        <div>
+          <div class="linha-barra-topo"><span>${c.nome}</span><strong>${fmt(c.vol)} vol</strong></div>
+          <div class="trilho"><div class="barra-cor" style="width:${Math.max((c.vol / maxCan) * 100, 5)}%;background:${c.cor};"></div></div>
+        </div>
+      `).join("")}</div>`;
 
-      // Tabelas transportadoras
+      // Tabela transportadoras
       let sOv = 0, sVol = 0, sSep = 0, sFal = 0, sRem = 0;
-      document.getElementById("tbTranspResumo").innerHTML = transpsOrd.map(t => {
-        sOv += t.ov; sVol += t.vol; sSep += t.sepVol; sFal += t.faltaVol; sRem += t.remVol;
-        return `<tr><td><strong>${t.nome}</strong></td><td class="num">${t.ov}</td><td class="num">${fmt(t.vol)}</td><td class="num">${fmt(t.sepVol)}</td><td class="num">${fmt(t.faltaVol)}</td><td class="num">${fmt(t.remVol)}</td></tr>`;
+      document.getElementById("tbTransp").innerHTML = ordT.map(t => {
+        sOv += t.ov; sVol += t.vol; sSep += t.sep; sFal += t.falta; sRem += t.rem;
+        return `<tr><td><strong>${t.nome}</strong></td><td class="num">${t.ov}</td><td class="num">${fmt(t.vol)}</td><td class="num">${fmt(t.sep)}</td><td class="num">${fmt(t.falta)}</td><td class="num">${fmt(t.rem)}</td></tr>`;
       }).join("") + `<tr class="total"><td>TOTAL</td><td class="num">${sOv}</td><td class="num">${fmt(sVol)}</td><td class="num">${fmt(sSep)}</td><td class="num">${fmt(sFal)}</td><td class="num">${fmt(sRem)}</td></tr>`;
 
-      const filtradasBusca = transpsOrd.filter(t => t.nome.includes(pesqT));
-      document.getElementById("tbTranspDetalhe").innerHTML = filtradasBusca.map(t =>
-        `<tr><td><strong>${t.nome}</strong></td><td class="num">${t.ov}</td><td class="num">${fmt(t.vol)}</td><td class="num">${t.sepOv}</td><td class="num">${fmt(t.sepVol)}</td><td class="num">${t.faltaOv}</td><td class="num">${fmt(t.faltaVol)}</td><td class="num">${fmt(t.remVol)}</td><td class="num">${t.l021}</td><td class="num">${t.la21}</td></tr>`
-      ).join("");
-
-      // Tabela tempo para finalizar operação
-      let totSaldo = 0, totColab = 0, maxHorasTab = 0;
-      document.getElementById("tbTempoResumo").innerHTML = canaisBase.map(c => {
-        const saldo = saldosCanal[c] || 0;
-        const prod = cfgEquipe[c].prod;
-        const colab = cfgEquipe[c].colab;
+      // Tabela tempo
+      let totFalta = 0, totCol = 0, maxHTab = 0;
+      document.getElementById("tbTempo").innerHTML = canaisAll.map(c => {
+        const fVol = faltaPorCanal[c] || 0;
+        const prod = equipeCfg[c].prod;
+        const colab = equipeCfg[c].colab;
         const cap = prod * colab;
-        const h = cap > 0 ? saldo / cap : 0;
-        totSaldo += saldo; totColab += colab;
-        if (h > maxHorasTab) maxHorasTab = h;
+        const h = cap > 0 ? fVol / cap : 0;
+        totFalta += fVol; totCol += colab;
+        if (h > maxHTab) maxHTab = h;
         return `
           <tr>
             <td><strong>${c}</strong></td>
-            <td class="num">${fmt(saldo)}</td>
-            <td class="num"><input class="mo-inp" type="number" min="1" value="${prod}" onchange="altEq('${c}','prod',this.value)" /></td>
-            <td class="num"><input class="mo-inp" type="number" min="0" value="${colab}" onchange="altEq('${c}','colab',this.value)" /></td>
-            <td class="num" style="color:#34d399;font-weight:700;">${cap > 0 ? fmtHoras(h) : "—"}</td>
+            <td class="num">${fmt(fVol)}</td>
+            <td class="num"><input class="mo-inp" type="number" min="1" value="${prod}" onchange="altEquipe('${c}','prod',this.value)" /></td>
+            <td class="num"><input class="mo-inp" type="number" min="0" value="${colab}" onchange="altEquipe('${c}','colab',this.value)" /></td>
+            <td class="num" style="color:#34d399;font-weight:700;">${cap > 0 ? fmtDuracao(h) : "—"}</td>
           </tr>
         `;
-      }).join("") + `<tr class="total"><td>FINALIZAR</td><td class="num">${fmt(totSaldo)}</td><td class="num">—</td><td class="num">${totColab}</td><td class="num">${fmtHoras(maxHorasTab)}</td></tr>`;
-
-      renderOndas(lista);
+      }).join("") + `<tr class="total"><td>FINALIZAR</td><td class="num">${fmt(totFalta)}</td><td class="num">—</td><td class="num">${totCol}</td><td class="num">${fmtDuracao(maxHTab)}</td></tr>`;
     }
 
-    function altEq(canal, campo, val) {
-      if (!cfgEquipe[canal]) cfgEquipe[canal] = { prod: 40, colab: 2 };
-      cfgEquipe[canal][campo] = Math.max(0, Number(val) || 0);
-      atualizarPainel();
-    }
-
-    function renderOndas(base) {
-      const fCanal = document.getElementById("filtroCanal").value;
-      const fTransp = document.getElementById("filtroTransp").value;
-      const q = (document.getElementById("pesqOnda")?.value || "").toUpperCase();
-      let arr = base || dados.filter(d => (fCanal === "TODOS" || d.canal === fCanal) && (fTransp === "TODAS" || d.transp === fTransp));
-      if (q) {
-        arr = arr.filter(d => String(d.onda).includes(q) || String(d.pedido).includes(q) || String(d.nf).includes(q) || d.transp.includes(q) || d.cliente.toUpperCase().includes(q));
-      }
-      document.getElementById("tbOndas").innerHTML = arr.slice(0, 120).map(d =>
-        `<tr><td><strong>${d.onda}</strong></td><td>${d.status}</td><td>${d.sep}</td><td>${d.reab}</td><td>${d.canal}</td><td>${d.transp}</td><td>${d.pedido}</td><td>${d.nf}</td><td>${d.cliente}</td><td class="num"><strong>${d.volumes}</strong></td></tr>`
-      ).join("");
+    function altEquipe(canal, campo, val) {
+      if (!equipeCfg[canal]) equipeCfg[canal] = { prod: 40, colab: 2 };
+      equipeCfg[canal][campo] = Math.max(0, Number(val) || 0);
+      renderTudo();
     }
 
     document.getElementById("arqWms").addEventListener("change", e => {
       const arq = e.target.files[0];
-      if (!arq) return;
-      const leitor = new FileReader();
-      leitor.onload = ev => {
-        try {
-          if (typeof XLSX === "undefined") {
-            alert("Leitor de Excel indisponível no momento. Tente
+      if (!arq || typeof XLSX === "undefined") return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+        const aba = wb.SheetNames.find(n => n.toUpperCase().includes("GERENCIADOR")) || wb.SheetNames[0];
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[aba], { defval: "" });
+        const conv = rows.filter(r => r["Transportadora"] || r["Pedido de Venda"] || r["Onda"]).map(r => {
+          const qVol = Number(r["Qtde. de Volumes"]) || 0;
+          const qProd = Number(r["Qtde. Total de Produto"]) || 0;
+          const qCalc = Number(r["Qtde Volumes Calculado"]);
+          const volumes = (!isNaN(qCalc) && r["Qtde Volumes Calculado"] !== "") ? qCalc : Math.max(qVol, qProd);
+          return {
+            transp: String(r["Transportadora"] || "NÃO INFORMADA").trim().toUpperCase(),
+            canal: String(r["Canal de Venda"] || "OUTROS").trim().toUpperCase(),
+            sep: String(r["Separado"] || "NÃO").trim().toUpperCase(),
+            status: String(r["Status"] || "").trim().toUpperCase(),
+            reab: String(r["Reabastecimento Pendente"] || "NÃO").trim().toUpperCase(),
+            volumes
+          };
+        });
+        if (conv.length) {
+          itens = conv;
+          document.getElementById("subInfo").textContent = `Planilha: ${arq.name} • ${conv.length} OVs`;
+          carregarCombos();
+          renderTudo();
+        }
+      };
+      reader.readAsArrayBuffer(arq);
+    });
+
+    montarCortes();
+    carregarCombos();
+    renderTudo();
+  </script>
+</body>
+</html>
